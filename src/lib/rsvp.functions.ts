@@ -19,12 +19,17 @@ function deployedScriptUrl() {
 }
 
 async function requestScript(url: URL, method: "GET" | "POST", payload?: string) {
-  const result = await fetch(url, {
+  const init: RequestInit = {
     method,
-    headers: method === "POST" ? { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" } : undefined,
-    body: method === "POST" ? new URLSearchParams({ payload: payload ?? "" }) : undefined,
     signal: AbortSignal.timeout(20_000),
     redirect: "follow",
+  };
+  if (method === "POST") {
+    init.headers = { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" };
+    init.body = new URLSearchParams({ payload: payload ?? "" });
+  }
+  const result = await fetch(url, {
+    ...init,
   });
   const body = await result.text();
   if (!result.ok) {
@@ -91,8 +96,12 @@ export const readOrganizerGuests = createServerFn({ method: "POST" })
         dietaryNote: z.string(), travellingFrom: z.string(), accommodationNeeded: z.coerce.boolean(),
         arrival: z.string(), message: z.string(),
       }),
-    ).parse(result.guests);
-    return guests satisfies SpreadsheetGuest[];
+    ).parse(result["guests"]);
+    return guests.map((guest) => ({
+      ...guest,
+      relationship: guest.relationship as SpreadsheetGuest["relationship"],
+      attending: guest.attending as SpreadsheetGuest["attending"],
+    })) satisfies SpreadsheetGuest[];
   });
 
 export const downloadOrganizerWorkbook = createServerFn({ method: "POST" })
@@ -103,7 +112,7 @@ export const downloadOrganizerWorkbook = createServerFn({ method: "POST" })
     url.searchParams.set("password", data.password);
     const result = await requestScript(url, "GET");
     return z.object({ filename: z.string(), base64: z.string().min(1) }).parse({
-      filename: result.filename,
-      base64: result.base64,
+      filename: result["filename"],
+      base64: result["base64"],
     });
   });
