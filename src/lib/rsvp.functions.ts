@@ -18,16 +18,14 @@ function deployedScriptUrl() {
   return url;
 }
 
-async function requestScript(url: URL, method: "GET" | "POST", payload?: string) {
+async function requestScript(url: URL, payload: string) {
   const init: RequestInit = {
-    method,
+    method: "POST",
     signal: AbortSignal.timeout(20_000),
     redirect: "follow",
   };
-  if (method === "POST") {
-    init.headers = { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" };
-    init.body = new URLSearchParams({ payload: payload ?? "" });
-  }
+  init.headers = { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" };
+  init.body = new URLSearchParams({ payload });
   const result = await fetch(url, {
     ...init,
   });
@@ -55,8 +53,7 @@ export const submitRsvp = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const result = await requestScript(
       deployedScriptUrl(),
-      "POST",
-      JSON.stringify(toSpreadsheetRow(data)),
+      JSON.stringify({ action: "submit", guest: toSpreadsheetRow(data) }),
     );
     const submission = z.object({ updated: z.boolean() }).parse(result);
     return { updated: submission.updated };
@@ -85,9 +82,7 @@ export const readOrganizerGuests = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => organizerCredentials.parse(input))
   .handler(async ({ data }) => {
     const url = deployedScriptUrl();
-    url.searchParams.set("action", "list");
-    url.searchParams.set("password", data.password);
-    const result = await requestScript(url, "GET");
+    const result = await requestScript(url, JSON.stringify({ action: "list", password: data.password }));
     const guests = z.array(
       z.object({
         timestamp: z.string(), name: z.string(), phone: z.string(),
@@ -108,9 +103,7 @@ export const downloadOrganizerWorkbook = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => organizerCredentials.parse(input))
   .handler(async ({ data }) => {
     const url = deployedScriptUrl();
-    url.searchParams.set("action", "export");
-    url.searchParams.set("password", data.password);
-    const result = await requestScript(url, "GET");
+    const result = await requestScript(url, JSON.stringify({ action: "export", password: data.password }));
     return z.object({ filename: z.string(), base64: z.string().min(1) }).parse({
       filename: result["filename"],
       base64: result["base64"],
