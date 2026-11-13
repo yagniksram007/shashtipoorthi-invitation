@@ -108,6 +108,7 @@ const COPY = {
     saving: "Saving your RSVP…",
     savedUpdated: "Your RSVP has been updated. We look forward to celebrating with you.",
     savedNew: "Your RSVP is with us. Thank you for sharing this special day.",
+    savedTitle: "Thank you for your reply",
     saveError: "Your RSVP was not saved. Please check your connection and try again.",
     required: "Please complete this field.",
     invalidPhone: "Please enter a valid phone number, including your country code.",
@@ -203,6 +204,7 @@ const COPY = {
     saving: "ನಿಮ್ಮ ಉತ್ತರ ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
     savedUpdated: "ನಿಮ್ಮ ಉತ್ತರವನ್ನು ನವೀಕರಿಸಿದ್ದೇವೆ. ನಿಮ್ಮೊಂದಿಗೆ ಸಂಭ್ರಮಿಸಲು ಎದುರುನೋಡುತ್ತೇವೆ.",
     savedNew: "ನಿಮ್ಮ ಉತ್ತರ ನಮಗೆ ತಲುಪಿದೆ. ಈ ಶುಭ ದಿನದಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಲು ಧನ್ಯವಾದಗಳು.",
+    savedTitle: "ಉತ್ತರಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು",
     saveError: "ನಿಮ್ಮ ಉತ್ತರ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     required: "ದಯವಿಟ್ಟು ಈ ವಿವರವನ್ನು ತುಂಬಿ.",
     invalidPhone: "ದೇಶದ ಕೋಡ್ ಸೇರಿಸಿ ಸರಿಯಾದ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.",
@@ -229,18 +231,11 @@ const COPY = {
     guestList: "ಅತಿಥಿಗಳ ಪ್ರತಿಕ್ರಿಯೆ",
     searchGuests: "ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಊರನ್ನು ಹುಡುಕಿ",
     noGuests: "ಹೊಂದುವ ಅತಿಥಿಗಳಿಲ್ಲ.",
-    export: "எக்செல் கோப்பை பதிவிறக்கவும்",
-    exportError: "கோப்பைத் தயாரிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    export: "ಎಕ್ಸೆಲ್ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    exportError: "ಎಕ್ಸೆಲ್ ಫೈಲ್ ತಯಾರಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     reserved: "ಶುಕ್ರವಾರ, 18 ಡಿಸೆಂಬರ್ 2026 · ಉಡುಪಿ, ಕರ್ನಾಟಕ",
   },
 } as const;
-
-type CopyKey = keyof (typeof COPY)["en"];
-
-const FIELD_LABELS: Record<string, Record<FieldKey, string>> = {
-  en: { name: "Full name", phone: "Phone number", relationship: "Relationship", attending: "Attending", adults: "Adults", children: "Children", seniors: "Seniors", dietaryNote: "Dietary note", outsideUdupi: "Travelling from outside Udupi", travellingFrom: "Travelling from", accommodationNeeded: "Accommodation", arrival: "Arrival", message: "Message" },
-  kn: { name: "ಪೂರ್ಣ ಹೆಸರು", phone: "ದೂರವಾಣಿ ಸಂಖ್ಯೆ", relationship: "ಸಂಬಂಧ", attending: "ಹಾಜರಾತಿ", adults: "ವಯಸ್ಕರು", children: "ಮಕ್ಕಳು", seniors: "ಹಿರಿಯರು", dietaryNote: "ಆಹಾರ ಸೂಚನೆ", outsideUdupi: "ಉಡುಪಿಯ ಹೊರಗಿನಿಂದ ಪ್ರಯಾಣ", travellingFrom: "ಪ್ರಯಾಣಿಸುವ ಊರು", accommodationNeeded: "ವಸತಿ ನೆರವು", arrival: "ಆಗಮನ", message: "ಶುಭಾಶಯ" },
-};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -273,6 +268,7 @@ const initialValues: RsvpInput = {
 };
 
 function InvitationPage() {
+  const sendRsvp = useServerFn(submitRsvp);
   const [language, setLanguage] = useState<Language>("en");
   const [values, setValues] = useState<RsvpInput>(initialValues);
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
@@ -331,7 +327,7 @@ function InvitationPage() {
     setSubmitError("");
     setSubmitting(true);
     try {
-      const result = await useServerSubmitRsvp({ data: parsed.data });
+      const result = await sendRsvp({ data: parsed.data });
       setWasUpdated(result.updated);
       setSubmitted(true);
       document.getElementById("rsvp")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -420,10 +416,6 @@ function InvitationPage() {
       )}
     </main>
   );
-}
-
-function useServerSubmitRsvp() {
-  return useServerFn(submitRsvp);
 }
 
 function InvitationContent({
@@ -571,7 +563,6 @@ function InvitationContent({
       </section>
 
       <PageFooter t={t} openOrganizer={() => navigate("/organizer")} />
-      <span className="sr-only">{language === "en" ? "" : FIELD_LABELS.kn.adults}</span>
     </>
   );
 }
