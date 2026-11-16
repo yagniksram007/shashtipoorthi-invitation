@@ -70,8 +70,8 @@ export function toSpreadsheetRow(guest: RsvpInput) {
 }
 
 export const eventDetails = {
-  startUtc: Date.UTC(2026, 11, 18, 3, 30),
-  dateLabel: "Friday, 18 December 2026",
-  venue: "Pajaka, Udupi, Karnataka",
+  startUtc: Date.UTC(2027, 0, 24, 3, 30),
+  dateLabel: "Sunday, 24 January 2027",
+  venue: "Subramanya Matha, Basvanguddi",
   title: "Shashtipoorthi Mahotsava — S Srinivas",
 };
