@@ -45,11 +45,11 @@ type FieldKey = keyof RsvpInput;
 const COPY = {
   en: {
     badge: "A family gathering to cherish",
-    ganesha: "Sri Lakshmi Venkateshaya Prasanna · Shri Ganeshaya Namaha",
+    ganesha: "Sri Lakshmi Venkateshaya Prasanna\nShri Ganeshaya Namaha",
     title: "Shashtipoorthi\nMahotsava",
     guestOfHonour: "An auspicious celebration honouring",
     date: "Sunday · 24 January 2027",
-    location: "Subramanya Matha, Basavanagudi",
+    location: "Subramanya Matha, Basvanguddi",
     days: "Days",
     hours: "Hours",
     minutes: "Minutes",
@@ -68,7 +68,7 @@ const COPY = {
     lunchHint: "A festive meal with family & friends",
     scheduleExtra: "There is room here for more programme details.",
     place: "A place close to our hearts",
-    venueName: "Subramanya Matha, Basavanagudi",
+    venueName: "Subramanya Matha, Basvanguddi",
     address: "The exact hall and address can be shared by the family.",
     directions: "Get directions",
     rsvpPrompt: "Please let us know",
@@ -95,7 +95,7 @@ const COPY = {
     total: "Total guests",
     dietary: "Dietary note",
     dietaryPlaceholder: "Vegetarian or any special requirements",
-    traveling: "Are you travelling from outside Udupi?",
+    traveling: "Are you travelling from outside Bengaluru?",
     travelingFrom: "Travelling from",
     travelingFromPlaceholder: "Town or city",
     accommodation: "We may need help with accommodation",
@@ -119,7 +119,7 @@ const COPY = {
     familyFooter: "With best compliments from S Srinivas, Veena Srinivas and family.",
     calendar: "Add to calendar",
     share: "Share on WhatsApp",
-    shareInvite: "Shashtipoorthi Mahotsava of S Srinivas · Sunday, 24 January 2027 · Subramanya Matha, Basavanagudi",
+    shareInvite: "Shashtipoorthi Mahotsava of S Srinivas · Sunday, 24 January 2027 · Subramanya Matha, Basvanguddi",
     readMore: "Continue to the invitation",
     adminLink: "Organiser",
     adminTitle: "Family gathering · organiser",
@@ -137,11 +137,11 @@ const COPY = {
     noGuests: "No matching guests.",
     export: "Download Excel file",
     exportError: "The Excel file could not be prepared. Please try again.",
-    reserved: "Sunday, 24 January 2027 · Basavanagudi",
+    reserved: "Sunday, 24 January 2027 · Basvanguddi",
   },
   kn: {
     badge: "ಕುಟುಂಬದ ಪ್ರೀತಿಯ ಸಮ್ಮಿಲನ",
-    ganesha: "ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶಾಯ ಪ್ರಸನ್ನ · ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ",
+    ganesha: "ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶಾಯ ಪ್ರಸನ್ನ\nಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ",
     title: "ಷಷ್ಟಿಪೂರ್ತಿ\nಮಹೋತ್ಸವ",
     guestOfHonour: "ಶುಭ ಸಮಾರಂಭದ ಗೌರವಾನ್ವಿತರು",
     date: "ಭಾನುವಾರ · 24 ಜನವರಿ 2027",
@@ -191,7 +191,7 @@ const COPY = {
     total: "ಒಟ್ಟು ಅತಿಥಿಗಳು",
     dietary: "ಆಹಾರದ ಸೂಚನೆ",
     dietaryPlaceholder: "ಸಸ್ಯಾಹಾರ ಅಥವಾ ವಿಶೇಷ ಅವಶ್ಯಕತೆ",
-    traveling: "ನೀವು ಉಡುಪಿಯ ಹೊರಗಿನಿಂದ ಪ್ರಯಾಣಿಸುತ್ತೀರಾ?",
+    traveling: "ನೀವು ಬೆಂಗಳೂರಿನ ಹೊರಗಿನಿಂದ ಪ್ರಯಾಣಿಸುತ್ತೀರಾ?",
     travelingFrom: "ಎಲ್ಲಿಂದ ಬರುತ್ತೀರಿ",
     travelingFromPlaceholder: "ಊರು ಅಥವಾ ನಗರ",
     accommodation: "ವಸತಿಗೆ ಸಹಾಯ ಬೇಕಾಗಬಹುದು",
@@ -241,9 +241,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Shashtipoorthi Mahotsava · S Srinivas" },
-      { name: "description", content: "Join us at Subramanya Matha, Basavanagudi, on 24 January 2027, as we celebrate the Shashtipoorthi of S Srinivas." },
+      { name: "description", content: "Join us at Subramanya Matha, Basvanguddi, on 24 January 2027, as we celebrate the Shashtipoorthi of S Srinivas." },
       { property: "og:title", content: "Shashtipoorthi Mahotsava · S Srinivas" },
-      { property: "og:description", content: "A family gathering at Subramanya Matha, Basavanagudi · Sunday, 24 January 2027." },
+      { property: "og:description", content: "A family gathering at Subramanya Matha, Basvanguddi · Sunday, 24 January 2027." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -338,7 +338,7 @@ function InvitationPage() {
     }
   }
 
-  const directions = "https://www.google.com/maps/search/?api=1&query=Subramanya+Matha%2C+Basavanagudi";
+  const directions = "https://www.google.com/maps/search/?api=1&query=Subramanya+Matha%2C+Basvanguddi";
   const calendarLink = useMemo(() => getCalendarUrl(), []);
   const shareUrl = typeof window === "undefined" ? "" : window.location.href;
   const whatsappLink = `https://wa.me/?text=${encodeURIComponent(`${t.shareInvite}${shareUrl ? ` — ${shareUrl}` : ""}`)}`;
@@ -363,7 +363,7 @@ function InvitationPage() {
 
         <div className="mx-auto flex min-h-[650px] max-w-7xl items-center px-8 pb-24 pt-8 sm:min-h-[700px] sm:px-16 sm:pt-10 lg:px-24">
           <div className="reveal-in w-full max-w-2xl">
-            <div className="ceremonial-rule mb-8 text-[0.68rem] uppercase tracking-[0.25em] text-accent sm:mb-10 sm:text-xs"><span>{t.ganesha}</span></div>
+            <div className="ceremonial-rule mb-8 whitespace-pre-line text-[0.68rem] uppercase tracking-[0.25em] text-accent sm:mb-10 sm:text-xs"><span>{t.ganesha}</span></div>
             <p className="text-sm text-accent sm:text-base">{t.inviteLabel}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t.guestOfHonour}</p>
             <h1 className="mt-1 font-serif text-4xl leading-[1.1] font-semibold whitespace-pre-line text-primary sm:text-6xl sm:leading-[1.06] md:text-7xl">{t.title}</h1>
@@ -487,7 +487,7 @@ function InvitationContent({
             <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">{t.address}</p>
           </div>
           <div className="ceremonial-frame bg-card p-3 sm:p-4">
-            <iframe title={t.venueName} src="https://maps.google.com/maps?q=Subramanya%20Matha%2C%20Basavanagudi&t=&z=15&ie=UTF8&iwloc=&output=embed" className="h-64 w-full border-0 sm:h-80" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe title={t.venueName} src="https://maps.google.com/maps?q=Subramanya%20Matha%2C%20Basvanguddi&t=&z=15&ie=UTF8&iwloc=&output=embed" className="h-64 w-full border-0 sm:h-80" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           </div>
           <div className="mt-5 text-center">
             <Button asChild variant="outline" className="gap-2 rounded-full"><a href={directions} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" className="size-4" />{t.directions}<ExternalLink aria-hidden="true" className="size-3.5" /></a></Button>
@@ -791,7 +791,7 @@ function getCalendarUrl() {
   const icsContent = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//S Srinivas Shashtipoorthi//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
     "DTSTART;TZID=Asia/Kolkata:20270124T090000", "DTEND;TZID=Asia/Kolkata:20270124T143000",
-    "SUMMARY:Shashtipoorthi Mahotsava — S Srinivas", "LOCATION:Subramanya Matha\\, Basavanagudi",
+    "SUMMARY:Shashtipoorthi Mahotsava — S Srinivas", "LOCATION:Subramanya Matha\\, Basvanguddi",
     "DESCRIPTION:Join us to celebrate the Shashtipoorthi of S Srinivas.", "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   const file = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });

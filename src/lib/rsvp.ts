@@ -72,6 +72,6 @@ export function toSpreadsheetRow(guest: RsvpInput) {
 export const eventDetails = {
   startUtc: Date.UTC(2027, 0, 24, 3, 30),
   dateLabel: "Sunday, 24 January 2027",
-  venue: "Subramanya Matha, Basavanagudi",
+  venue: "Subramanya Matha, Basvanguddi",
   title: "Shashtipoorthi Mahotsava — S Srinivas",
 };

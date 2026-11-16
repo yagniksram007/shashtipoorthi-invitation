@@ -22,6 +22,6 @@ describe("App routing", () => {
   });
 
   it("uses the updated celebration venue", () => {
-    expect(eventDetails.venue).toBe("Subramanya Matha, Basavanagudi");
+    expect(eventDetails.venue).toBe("Subramanya Matha, Basvanguddi");
   });
 });
