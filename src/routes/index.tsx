@@ -268,7 +268,7 @@ const initialValues: RsvpInput = {
 };
 
 function InvitationPage() {
-  const sendRsvp = useServerFn(submitRsvp);
+  const sendRsvpRequest = useServerFn(submitRsvp);
   const [language, setLanguage] = useState<Language>("en");
   const [values, setValues] = useState<RsvpInput>(initialValues);
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
@@ -327,7 +327,7 @@ function InvitationPage() {
     setSubmitError("");
     setSubmitting(true);
     try {
-      const result = await sendRsvp({ data: parsed.data });
+      const result = await sendRsvpRequest({ data: parsed.data });
       setWasUpdated(result.updated);
       setSubmitted(true);
       document.getElementById("rsvp")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -703,7 +703,7 @@ function FormTextField({
   onChange,
 }: {
   id: string; label: string; name: string; value: string; placeholder?: string; autoComplete?: string;
-  type?: string; required?: boolean; error?: string; onChange: (value: string) => void;
+  type?: string; required?: boolean; error?: string | undefined; onChange: (value: string) => void;
 }) {
   return <div>
     <label className="mb-2 block text-sm font-medium" htmlFor={id}>{label}</label>
@@ -712,7 +712,7 @@ function FormTextField({
   </div>;
 }
 
-function CountField({ id, label, value, error, onChange }: { id: string; label: string; value: number; error?: string; onChange: (value: number) => void }) {
+function CountField({ id, label, value, error, onChange }: { id: string; label: string; value: number; error?: string | undefined; onChange: (value: number) => void }) {
   return <div>
     <label className="mb-2 block min-h-10 text-xs leading-snug text-muted-foreground sm:text-sm" htmlFor={id}>{label}</label>
     <Input id={id} type="number" inputMode="numeric" min={0} max={40} step={1} value={value} aria-invalid={Boolean(error)} onChange={(event) => onChange(event.currentTarget.value === "" ? 0 : Number(event.currentTarget.value))} className="invitation-input" />
