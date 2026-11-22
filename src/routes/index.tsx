@@ -45,7 +45,7 @@ type FieldKey = keyof RsvpInput;
 const COPY = {
   en: {
     badge: "A family gathering to cherish",
-    ganesha: "Sri Lakshmi Venkateshaya Prasanna\nShri Ganeshaya Namaha",
+    invocation: "Sri Lakshmi Venkateshaya Prasanna",
     title: "Shashtipoorthi\nMahotsava",
     guestOfHonour: "An auspicious celebration honouring",
     date: "Sunday · 24 January 2027",
@@ -73,7 +73,7 @@ const COPY = {
     directions: "Get directions",
     rsvpPrompt: "Please let us know",
     rsvpTitle: "Will you join us?",
-    rsvpDescription: "Your reply helps our family prepare a warm welcome.",
+    rsvpDescription: "Your reply helps our family prepare a warm welcome. To help us plan smoothly, we kindly ask one member of each family to submit a single RSVP on behalf of the household.",
     name: "Full name",
     namePlaceholder: "Your name",
     phone: "Phone number (WhatsApp)",
@@ -95,7 +95,7 @@ const COPY = {
     total: "Total guests",
     dietary: "Dietary note",
     dietaryPlaceholder: "Vegetarian or any special requirements",
-    traveling: "Are you travelling from outside Basvanguddi?",
+    traveling: "Are you travelling from outside Bangalore?",
     travelingFrom: "Travelling from",
     travelingFromPlaceholder: "Town or city",
     accommodation: "We may need help with accommodation",
@@ -141,7 +141,7 @@ const COPY = {
   },
   kn: {
     badge: "ಕುಟುಂಬದ ಪ್ರೀತಿಯ ಸಮ್ಮಿಲನ",
-    ganesha: "ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶಾಯ ಪ್ರಸನ್ನ\nಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ",
+    invocation: "ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶಾಯ ಪ್ರಸನ್ನ",
     title: "ಷಷ್ಟಿಪೂರ್ತಿ\nಮಹೋತ್ಸವ",
     guestOfHonour: "ಶುಭ ಸಮಾರಂಭದ ಗೌರವಾನ್ವಿತರು",
     date: "ಭಾನುವಾರ · 24 ಜನವರಿ 2027",
@@ -169,7 +169,7 @@ const COPY = {
     directions: "ದಾರಿ ನೋಡಿ",
     rsvpPrompt: "ದಯವಿಟ್ಟು ತಿಳಿಸಿ",
     rsvpTitle: "ನೀವು ನಮ್ಮೊಂದಿಗೆ ಸೇರುವಿರಾ?",
-    rsvpDescription: "ನಿಮ್ಮ ಉತ್ತರ ನಮಗೆ ಆತ್ಮೀಯ ಸ್ವಾಗತಕ್ಕೆ ಸಿದ್ಧರಾಗಲು ನೆರವಾಗುತ್ತದೆ.",
+    rsvpDescription: "ನಿಮ್ಮ ಉತ್ತರ ನಮ್ಮ ಕುಟುಂಬವು ಆತ್ಮೀಯ ಸ್ವಾಗತಕ್ಕೆ ಸಿದ್ಧರಾಗಲು ನೆರವಾಗುತ್ತದೆ. ವ್ಯವಸ್ಥೆ ಸುಗಮವಾಗಲು ಮತ್ತು ಗೊಂದಲ ತಪ್ಪಿಸಲು, ಪ್ರತಿ ಕುಟುಂಬದಿಂದ ಒಬ್ಬರು ಮಾತ್ರ ಎಲ್ಲರ ಪರವಾಗಿ ಒಂದೇ ಉತ್ತರವನ್ನು ಕಳುಹಿಸಬೇಕಾಗಿ ವಿನಂತಿಸುತ್ತೇವೆ.",
     name: "ಪೂರ್ಣ ಹೆಸರು",
     namePlaceholder: "ನಿಮ್ಮ ಹೆಸರು",
     phone: "ದೂರವಾಣಿ ಸಂಖ್ಯೆ (ವಾಟ್ಸಾಪ್)",
@@ -191,7 +191,7 @@ const COPY = {
     total: "ಒಟ್ಟು ಅತಿಥಿಗಳು",
     dietary: "ಆಹಾರದ ಸೂಚನೆ",
     dietaryPlaceholder: "ಸಸ್ಯಾಹಾರ ಅಥವಾ ವಿಶೇಷ ಅವಶ್ಯಕತೆ",
-    traveling: "ನೀವು ಬಸವನಗುಡಿಯ ಹೊರಗಿನಿಂದ ಪ್ರಯಾಣಿಸುತ್ತೀರಾ?",
+    traveling: "ನೀವು ಬೆಂಗಳೂರಿನ ಹೊರಗಿನಿಂದ ಪ್ರಯಾಣಿಸುತ್ತೀರಾ?",
     travelingFrom: "ಎಲ್ಲಿಂದ ಬರುತ್ತೀರಿ",
     travelingFromPlaceholder: "ಊರು ಅಥವಾ ನಗರ",
     accommodation: "ವಸತಿಗೆ ಸಹಾಯ ಬೇಕಾಗಬಹುದು",
@@ -363,7 +363,7 @@ function InvitationPage() {
 
         <div className="mx-auto flex min-h-[650px] max-w-7xl items-center px-8 pb-24 pt-8 sm:min-h-[700px] sm:px-16 sm:pt-10 lg:px-24">
           <div className="reveal-in w-full max-w-2xl">
-            <div className="ceremonial-rule mb-8 whitespace-pre-line text-[0.68rem] uppercase tracking-[0.25em] text-accent sm:mb-10 sm:text-xs"><span>{t.ganesha}</span></div>
+            <div className="ceremonial-rule mb-8 whitespace-pre-line text-[0.68rem] uppercase tracking-[0.25em] text-accent sm:mb-10 sm:text-xs"><span>{t.invocation}</span></div>
             <p className="text-sm text-accent sm:text-base">{t.inviteLabel}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t.guestOfHonour}</p>
             <h1 className="mt-1 font-serif text-4xl leading-[1.1] font-semibold whitespace-pre-line text-primary sm:text-6xl sm:leading-[1.06] md:text-7xl">{t.title}</h1>
@@ -513,7 +513,7 @@ function InvitationContent({
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <SelectField id="guest-relationship" label={t.relationship} value={values.relationship} options={[["Family / Relative", t.family], ["Friend", t.friend], ["Neighbour", t.neighbour], ["Colleague", t.colleague]]} onChange={(value) => changeField("relationship", value as RsvpInput["relationship"])} />
-                <SelectField id="guest-attending" label={t.attending} value={values.attending} options={[["Yes", t.yes], ["No", t.no], ["Maybe", t.maybe]]} onChange={(value) => changeField("attending", value as RsvpInput["attending"])} />
+                <SelectField id="guest-attending" label={t.attending} value={values.attending} options={[["Yes", t.yes], ["No", t.no]]} onChange={(value) => changeField("attending", value as RsvpInput["attending"])} />
               </div>
 
               {isAttending && (

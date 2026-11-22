@@ -40,7 +40,7 @@ function validate(input) {
   const attending = text('attending', 8);
   if (name.length < 2 || phone.length < 7 || !/^\+?[\d\s().-]+$/.test(phone)) throw new Error('Check your name and phone number.');
   if (!['Family / Relative', 'Friend', 'Neighbour', 'Colleague'].includes(relationship)) throw new Error('Select a relationship.');
-  if (!['Yes', 'No', 'Maybe'].includes(attending)) throw new Error('Select an attendance response.');
+  if (!['Yes', 'No'].includes(attending)) throw new Error('Select an attendance response.');
   const counts = ['adults', 'children', 'seniors'].map(key => {
     if (!Number.isSafeInteger(input[key]) || input[key] < 0 || input[key] > 40) throw new Error('Guest counts must be from 0 to 40.');
     return input[key];

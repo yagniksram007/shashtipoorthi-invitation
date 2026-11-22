@@ -12,7 +12,7 @@ export const responseSchema = z
       .max(24, "phoneInvalid")
       .regex(/^\+?[\d\s().-]+$/, "phoneInvalid"),
     relationship: z.enum(["Family / Relative", "Friend", "Neighbour", "Colleague"]),
-    attending: z.enum(["Yes", "No", "Maybe"]),
+    attending: z.enum(["Yes", "No"]),
     adults: guestCount,
     children: guestCount,
     seniors: guestCount,

@@ -47,7 +47,7 @@ function validateRsvp_(data) {
   const attending = text('attending', 8);
   if (name.length < 2 || phone.length < 7 || !/^\+?[\d\s().-]+$/.test(phone)) throw new Error('Check your name and phone number.');
   if (!['Family / Relative', 'Friend', 'Neighbour', 'Colleague'].includes(relationship)) throw new Error('Invalid relationship.');
-  if (!['Yes', 'No', 'Maybe'].includes(attending)) throw new Error('Invalid attendance response.');
+  if (!['Yes', 'No'].includes(attending)) throw new Error('Invalid attendance response.');
   const counts = ['adults', 'children', 'seniors'].map(function (key) {
     const value = data[key];
     if (!Number.isInteger(value) || value < 0 || value > 40) throw new Error('Invalid guest count.');
