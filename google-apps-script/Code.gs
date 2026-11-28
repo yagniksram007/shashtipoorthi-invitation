@@ -71,75 +71,78 @@ function validateRsvp_(data) {
 }
 
 function encodeWorkbook_(sheet) {
-  const exported = SpreadsheetApp.getActiveSpreadsheet();
-  const blob = DriveApp.getFileById(exported.getId()).getBlob().getBytes();
-  return Utilities.base64Encode(blob);
+  const file = DriveApp.getFileById(sheet.getParent().getId());
+  const blob = file.getAs(MimeType.MICROSOFT_EXCEL);
+  return Utilities.base64Encode(blob.getBytes());
+}
+
+function listGuests_(sheet) {
+  const values = sheet.getDataRange().getValues();
+  return values.slice(1).filter(function (row) { return row[1]; }).map(function (row) {
+    const timestamp = row[0] instanceof Date ? row[0].toISOString() : String(row[0] || '');
+    return {
+      timestamp: timestamp, name: String(row[1]), phone: String(row[2]).replace(/^'/, ''),
+      relationship: String(row[3]), attending: String(row[4]), adults: Number(row[5]) || 0,
+      children: Number(row[6]) || 0, seniors: Number(row[7]) || 0, totalGuests: Number(row[8]) || 0,
+      dietaryNote: String(row[9] || ''), travellingFrom: String(row[10] || ''),
+      accommodationNeeded: row[11] === true || row[11] === 'Yes', arrival: String(row[12] || ''), message: String(row[13] || ''),
+    };
+  });
 }
 
 function doPost(event) {
   const lock = LockService.getScriptLock();
   try {
     const encoded = event && event.parameter ? event.parameter.payload : '';
-    if (typeof encoded !== 'string' || encoded.length > MAX_BODY_LENGTH) throw new Error('RSVP is too long.');
+    if (typeof encoded !== 'string' || encoded.length > MAX_BODY_LENGTH) throw new Error('Request is too long.');
     const payload = JSON.parse(encoded);
-    const row = validateRsvp_(payload);
-    const sheet = getSheet_();
-    const phoneKey = row[2].replace(/\D/g, '');
-    lock.waitLock(10000);
-    const lastRow = sheet.getLastRow();
-    let existingRow = 0;
-    if (lastRow > 1) {
-      const phones = sheet.getRange(2, 3, lastRow - 1, 1).getDisplayValues();
-      for (let index = phones.length - 1; index >= 0; index--) {
-        if (phones[index][0].replace(/\D/g, '') === phoneKey) {
-          existingRow = index + 2;
-          break;
+
+    if (payload.action === 'submit') {
+      const row = validateRsvp_(payload.guest);
+      const sheet = getSheet_();
+      const phoneKey = row[2].replace(/\D/g, '');
+      lock.waitLock(10000);
+      const lastRow = sheet.getLastRow();
+      let existingRow = 0;
+      if (lastRow > 1) {
+        const phones = sheet.getRange(2, 3, lastRow - 1, 1).getDisplayValues();
+        for (let index = phones.length - 1; index >= 0; index--) {
+          if (phones[index][0].replace(/\D/g, '') === phoneKey) {
+            existingRow = index + 2;
+            break;
+          }
         }
       }
+      row[2] = "'" + row[2];
+      if (existingRow) {
+        row[0] = sheet.getRange(existingRow, 1).getValue() || row[0];
+        sheet.getRange(existingRow, 1, 1, HEADERS.length).setValues([row]);
+      } else {
+        sheet.appendRow(row);
+      }
+      return jsonResponse({ ok: true, updated: Boolean(existingRow) });
     }
-    row[2] = "'" + row[2];
-    if (existingRow) {
-      row[0] = sheet.getRange(existingRow, 1).getValue() || row[0];
-      sheet.getRange(existingRow, 1, 1, HEADERS.length).setValues([row]);
-    } else {
-      sheet.appendRow(row);
+
+    if (payload.action !== 'list' && payload.action !== 'export') throw new Error('Unknown action.');
+    const suppliedPassword = typeof payload.password === 'string' ? payload.password : '';
+    const actualPassword = getSecret_('ADMIN_PASSWORD');
+    if (suppliedPassword.length !== actualPassword.length || suppliedPassword !== actualPassword) {
+      throw new Error('Organizer password is incorrect.');
     }
-    return jsonResponse({ ok: true, updated: Boolean(existingRow) });
+    const sheet = getSheet_();
+    if (payload.action === 'list') return jsonResponse({ ok: true, guests: listGuests_(sheet) });
+    return jsonResponse({
+      ok: true,
+      filename: 'shashtipoorthi-rsvps.xlsx',
+      base64: encodeWorkbook_(sheet),
+    });
   } catch (error) {
-    return jsonResponse({ ok: false, error: error && error.message ? error.message : 'Could not save RSVP.' });
+    return jsonResponse({ ok: false, error: error && error.message ? error.message : 'Could not process the RSVP request.' });
   } finally {
     if (lock.hasLock()) lock.releaseLock();
   }
 }
 
-function doGet(event) {
-  try {
-    const action = event && event.parameter ? event.parameter.action : '';
-    if (action !== 'list' && action !== 'export') return jsonResponse({ ok: false, error: 'Unknown action.' });
-    const suppliedPassword = event.parameter.password || '';
-    const actualPassword = getSecret_('ADMIN_PASSWORD');
-    if (suppliedPassword.length !== actualPassword.length || suppliedPassword !== actualPassword) {
-      return jsonResponse({ ok: false, error: 'Organizer password is incorrect.' });
-    }
-    const sheet = getSheet_();
-    if (action === 'list') {
-      const values = sheet.getDataRange().getValues();
-      const guests = values.slice(1).filter(function (row) { return row[1]; }).map(function (row) {
-        const timestamp = row[0] instanceof Date ? row[0].toISOString() : String(row[0] || '');
-        return {
-          timestamp: timestamp, name: String(row[1]), phone: String(row[2]).replace(/^'/, ''),
-          relationship: String(row[3]), attending: String(row[4]), adults: Number(row[5]) || 0,
-          children: Number(row[6]) || 0, seniors: Number(row[7]) || 0, totalGuests: Number(row[8]) || 0,
-          dietaryNote: String(row[9] || ''), travellingFrom: String(row[10] || ''),
-          accommodationNeeded: row[11] === true || row[11] === 'Yes', arrival: String(row[12] || ''), message: String(row[13] || ''),
-        };
-      });
-      return jsonResponse({ ok: true, guests: guests });
-    }
-    const filename = 'shashtipoorthi-rsvps.xlsx';
-    const base64 = encodeWorkbook_(sheet);
-    return jsonResponse({ ok: true, filename: filename, base64: base64 });
-  } catch (error) {
-    return jsonResponse({ ok: false, error: error && error.message ? error.message : 'Could not read RSVPs.' });
-  }
+function doGet() {
+  return jsonResponse({ ok: false, error: 'Send RSVP requests using POST.' });
 }

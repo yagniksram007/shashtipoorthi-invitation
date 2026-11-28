@@ -22,6 +22,7 @@ describe("App routing", () => {
   });
 
   it("uses the updated celebration venue", () => {
-    expect(eventDetails.venue).toBe("Subramanya Matha, Basvanguddi");
+    expect(eventDetails.venue).toBe("Sri Subrahmanya Matha, Mallikarjuna Temple Street, Near APS College, N R Colony, Basavanagudi, Bangalore 560 004");
+    expect(eventDetails.title).toBe("Shashthi Purthi Sambhrama — S Srinivas");
   });
 });

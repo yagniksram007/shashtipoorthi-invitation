@@ -45,21 +45,21 @@ type FieldKey = keyof RsvpInput;
 const COPY = {
   en: {
     badge: "A family gathering to cherish",
-    invocation: "Sri Lakshmi Venkateshaya Prasanna",
-    title: "Shashtipoorthi\nMahotsava",
-    guestOfHonour: "An auspicious celebration honouring",
+    invocation: "Shri Lakshmi Venkateshwara Prasanna",
+    title: "Shashthi Purthi\nSambhrama",
+    guestOfHonour: "A family celebration honouring",
     date: "Sunday · 24 January 2027",
-    location: "Subramanya Matha, Basvanguddi",
+    location: "Sri Subrahmanya Matha, Basavanagudi",
     days: "Days",
     hours: "Hours",
     minutes: "Minutes",
     seconds: "Seconds",
     countLabel: "A new chapter begins in",
     inviteLabel: "With love & blessings",
-    invitationHeading: "Your presence will make our joy complete",
+    invitationHeading: "Cordially invite you to celebrate",
     invitationMessage:
-      "With grateful hearts, we invite our family and friends to join us as we celebrate the Shashtipoorthi of S Srinivas. Please grace this special day with your presence and bless the occasion with your love.",
-    couple: "S Srinivas · Veena Srinivas & family",
+      "With the grace of Shri HariVayuGuru, S Sunanda Murthy, Lakshmi Murthy and Venkata Krishna cordially invite you to the “Shashthi Purthi Sambhrama” of our youngest brother, S Srinivas, along with Veena Srinivas, on Sunday, 24 January 2027, at Sri Subrahmanya Matha, Mallikarjuna Temple Street, Near APS College, N R Colony, Basavanagudi, Bangalore 560 004.",
+    couple: "S Sunanda Murthy · Lakshmi Murthy · Venkata Krishna",
     programme: "The day's programme",
     programmeNote: "We look forward to celebrating together",
     ceremony: "Pooja & ceremony",
@@ -68,8 +68,8 @@ const COPY = {
     lunchHint: "A festive meal with family & friends",
     scheduleExtra: "There is room here for more programme details.",
     place: "A place close to our hearts",
-    venueName: "Subramanya Matha, Basvanguddi",
-    address: "The exact hall and address can be shared by the family.",
+    venueName: "Sri Subrahmanya Matha",
+    address: "Mallikarjuna Temple Street, Near APS College, N R Colony, Basavanagudi, Bangalore 560 004.",
     directions: "Get directions",
     rsvpPrompt: "Please let us know",
     rsvpTitle: "Will you join us?",
@@ -119,7 +119,7 @@ const COPY = {
     familyFooter: "With best compliments from S Srinivas, Veena Srinivas and family.",
     calendar: "Add to calendar",
     share: "Share on WhatsApp",
-    shareInvite: "Shashtipoorthi Mahotsava of S Srinivas · Sunday, 24 January 2027 · Subramanya Matha, Basvanguddi",
+    shareInvite: "Shashthi Purthi Sambhrama of S Srinivas · Sunday, 24 January 2027 · Sri Subrahmanya Matha, Basavanagudi, Bangalore",
     readMore: "Continue to the invitation",
     adminLink: "Organiser",
     adminTitle: "Family gathering · organiser",
@@ -137,25 +137,25 @@ const COPY = {
     noGuests: "No matching guests.",
     export: "Download Excel file",
     exportError: "The Excel file could not be prepared. Please try again.",
-    reserved: "Sunday, 24 January 2027 · Basvanguddi",
+    reserved: "Sunday, 24 January 2027 · Basavanagudi, Bangalore",
   },
   kn: {
     badge: "ಕುಟುಂಬದ ಪ್ರೀತಿಯ ಸಮ್ಮಿಲನ",
-    invocation: "ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶಾಯ ಪ್ರಸನ್ನ",
-    title: "ಷಷ್ಟಿಪೂರ್ತಿ\nಮಹೋತ್ಸವ",
-    guestOfHonour: "ಶುಭ ಸಮಾರಂಭದ ಗೌರವಾನ್ವಿತರು",
+    invocation: "ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಪ್ರಸನ್ನ",
+    title: "ಷಷ್ಟಿ ಪೂರ್ತಿ\nಸಂಭ್ರಮ",
+    guestOfHonour: "ಕುಟುಂಬದ ಸಂಭ್ರಮದ ಗೌರವಾನ್ವಿತರು",
     date: "ಭಾನುವಾರ · 24 ಜನವರಿ 2027",
-    location: "ಸುಬ್ರಮಣ್ಯ ಮಠ, ಬಸವನಗುಡಿ",
+    location: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ, ಬಸವನಗುಡಿ",
     days: "ದಿನಗಳು",
     hours: "ಗಂಟೆಗಳು",
     minutes: "ನಿಮಿಷಗಳು",
     seconds: "ಸೆಕೆಂಡುಗಳು",
     countLabel: "ಹೊಸ ಅಧ್ಯಾಯಕ್ಕೆ ಕ್ಷಣಗಣನೆ",
     inviteLabel: "ಪ್ರೀತಿ ಮತ್ತು ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
-    invitationHeading: "ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯಿಂದ ನಮ್ಮ ಸಂತೋಷ ಪೂರ್ಣವಾಗುತ್ತದೆ",
+    invitationHeading: "ಸಂಭ್ರಮಕ್ಕೆ ಆತ್ಮೀಯ ಆಹ್ವಾನ",
     invitationMessage:
-      "ಶ್ರೀ ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಅವರ ಷಷ್ಟಿಪೂರ್ತಿ ಸಮಾರಂಭದಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಲು ನಮ್ಮ ಬಂಧುಮಿತ್ರರಿಗೆ ಹೃದಯಪೂರ್ವಕ ಆಹ್ವಾನ. ತಮ್ಮ ಪ್ರೀತಿಯಿಂದ ಈ ಶುಭ ದಿನಕ್ಕೆ ಆಗಮಿಸಿ, ಆಶೀರ್ವದಿಸಬೇಕೆಂದು ವಿನಂತಿಸುತ್ತೇವೆ.",
-    couple: "ಎಸ್. ಶ್ರೀನಿವಾಸ್ · ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಮತ್ತು ಕುಟುಂಬ",
+      "ಶ್ರೀ ಹರಿವಾಯುಗುರುವಿನ ಅನುಗ್ರಹದೊಂದಿಗೆ, ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ, ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ ಮತ್ತು ವೆಂಕಟ ಕೃಷ್ಣರು ತಮ್ಮ ಕಿರಿಯ ಸಹೋದರರಾದ ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಹಾಗೂ ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಅವರ “ಷಷ್ಟಿ ಪೂರ್ತಿ ಸಂಭ್ರಮ”ಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತಾರೆ. ಭಾನುವಾರ, 24 ಜನವರಿ 2027ರಂದು ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ, ಮಲ್ಲಿಕಾರ್ಜುನ ಟೆಂಪಲ್ ಸ್ಟ್ರೀಟ್, ಎಪಿಎಸ್ ಕಾಲೇಜು ಹತ್ತಿರ, ಎನ್. ಆರ್. ಕಾಲೋನಿ, ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು 560 004ರಲ್ಲಿ ನಡೆಯುವ ಸಮಾರಂಭಕ್ಕೆ ದಯವಿಟ್ಟು ಆಗಮಿಸಿ.",
+    couple: "ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ · ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ · ವೆಂಕಟ ಕೃಷ್ಣ",
     programme: "ಸಮಾರಂಭದ ಕಾರ್ಯಕ್ರಮ",
     programmeNote: "ಒಟ್ಟಾಗಿ ಸಂಭ್ರಮಿಸಲು ಎದುರುನೋಡುತ್ತಿದ್ದೇವೆ",
     ceremony: "ಪೂಜೆ ಮತ್ತು ಸಮಾರಂಭ",
@@ -164,8 +164,8 @@ const COPY = {
     lunchHint: "ಬಂಧುಮಿತ್ರರೊಂದಿಗೆ ಹಬ್ಬದ ಊಟ",
     scheduleExtra: "ಇಲ್ಲಿ ಹೆಚ್ಚಿನ ಕಾರ್ಯಕ್ರಮ ವಿವರಗಳನ್ನು ಸೇರಿಸಬಹುದು.",
     place: "ನಮ್ಮ ಮನದ ಹತ್ತಿರದ ಸ್ಥಳ",
-    venueName: "ಸುಬ್ರಮಣ್ಯ ಮಠ, ಬಸವನಗುಡಿ",
-    address: "ನಿಖರವಾದ ಮಂಟಪ ಮತ್ತು ವಿಳಾಸವನ್ನು ಕುಟುಂಬದವರು ಹಂಚಿಕೊಳ್ಳುವರು.",
+    venueName: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ",
+    address: "ಮಲ್ಲಿಕಾರ್ಜುನ ಟೆಂಪಲ್ ಸ್ಟ್ರೀಟ್, ಎಪಿಎಸ್ ಕಾಲೇಜು ಹತ್ತಿರ, ಎನ್. ಆರ್. ಕಾಲೋನಿ, ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು 560 004.",
     directions: "ದಾರಿ ನೋಡಿ",
     rsvpPrompt: "ದಯವಿಟ್ಟು ತಿಳಿಸಿ",
     rsvpTitle: "ನೀವು ನಮ್ಮೊಂದಿಗೆ ಸೇರುವಿರಾ?",
@@ -215,7 +215,7 @@ const COPY = {
     familyFooter: "ಎಸ್. ಶ್ರೀನಿವಾಸ್, ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಮತ್ತು ಕುಟುಂಬದವರ ಶುಭಾಶಯಗಳೊಂದಿಗೆ.",
     calendar: "ದಿನಚರಿಗೆ ಸೇರಿಸಿ",
     share: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ",
-    shareInvite: "ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಅವರ ಷಷ್ಟಿಪೂರ್ತಿ ಮಹೋತ್ಸವ · ಭಾನುವಾರ, 24 ಜನವರಿ 2027 · ಸುಬ್ರಮಣ್ಯ ಮಠ, ಬಸವನಗುಡಿ",
+    shareInvite: "ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಅವರ ಷಷ್ಟಿ ಪೂರ್ತಿ ಸಂಭ್ರಮ · ಭಾನುವಾರ, 24 ಜನವರಿ 2027 · ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ, ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
     readMore: "ಆಮಂತ್ರಣವನ್ನು ಮುಂದುವರಿಸಿ",
     adminLink: "ಸಂಘಟಕರು",
     adminTitle: "ಕುಟುಂಬ ಸಮಾರಂಭ · ಸಂಘಟಕರು",
@@ -233,17 +233,17 @@ const COPY = {
     noGuests: "ಹೊಂದುವ ಅತಿಥಿಗಳಿಲ್ಲ.",
     export: "ಎಕ್ಸೆಲ್ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     exportError: "ಎಕ್ಸೆಲ್ ಫೈಲ್ ತಯಾರಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    reserved: "ಭಾನುವಾರ, 24 ಜನವರಿ 2027 · ಬಸವನಗುಡಿ",
+    reserved: "ಭಾನುವಾರ, 24 ಜನವರಿ 2027 · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
   },
 } as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Shashtipoorthi Mahotsava · S Srinivas" },
-      { name: "description", content: "Join us at Subramanya Matha, Basvanguddi, on 24 January 2027, as we celebrate the Shashtipoorthi of S Srinivas." },
-      { property: "og:title", content: "Shashtipoorthi Mahotsava · S Srinivas" },
-      { property: "og:description", content: "A family gathering at Subramanya Matha, Basvanguddi · Sunday, 24 January 2027." },
+      { title: "Shashthi Purthi Sambhrama · S Srinivas" },
+      { name: "description", content: "Join the Shashthi Purthi Sambhrama of S Srinivas on 24 January 2027 at Sri Subrahmanya Matha, Basavanagudi, Bangalore." },
+      { property: "og:title", content: "Shashthi Purthi Sambhrama · S Srinivas" },
+      { property: "og:description", content: "A family celebration on Sunday, 24 January 2027 at Sri Subrahmanya Matha, Basavanagudi, Bangalore." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -338,7 +338,7 @@ function InvitationPage() {
     }
   }
 
-  const directions = "https://www.google.com/maps/search/?api=1&query=Subramanya+Matha%2C+Basvanguddi";
+  const directions = "https://www.google.com/maps/search/?api=1&query=Sri+Subrahmanya+Matha%2C+Mallikarjuna+Temple+Street%2C+Near+APS+College%2C+N+R+Colony%2C+Basavanagudi%2C+Bangalore+560+004";
   const calendarLink = useMemo(() => getCalendarUrl(), []);
   const shareUrl = typeof window === "undefined" ? "" : window.location.href;
   const whatsappLink = `https://wa.me/?text=${encodeURIComponent(`${t.shareInvite}${shareUrl ? ` — ${shareUrl}` : ""}`)}`;
@@ -487,7 +487,7 @@ function InvitationContent({
             <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">{t.address}</p>
           </div>
           <div className="ceremonial-frame bg-card p-3 sm:p-4">
-            <iframe title={t.venueName} src="https://maps.google.com/maps?q=Subramanya%20Matha%2C%20Basvanguddi&t=&z=15&ie=UTF8&iwloc=&output=embed" className="h-64 w-full border-0 sm:h-80" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe title={t.venueName} src="https://maps.google.com/maps?q=Sri%20Subrahmanya%20Matha%2C%20Mallikarjuna%20Temple%20Street%2C%20Near%20APS%20College%2C%20N%20R%20Colony%2C%20Basavanagudi%2C%20Bangalore%20560%20004&t=&z=15&ie=UTF8&iwloc=&output=embed" className="h-64 w-full border-0 sm:h-80" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           </div>
           <div className="mt-5 text-center">
             <Button asChild variant="outline" className="gap-2 rounded-full"><a href={directions} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" className="size-4" />{t.directions}<ExternalLink aria-hidden="true" className="size-3.5" /></a></Button>
@@ -785,14 +785,14 @@ function getCalendarUrl() {
   event.searchParams.set("action", "TEMPLATE");
   event.searchParams.set("text", eventDetails.title);
   event.searchParams.set("dates", "20270124T090000/20270124T143000");
-  event.searchParams.set("details", "Join us for the Shashtipoorthi Mahotsava of S Srinivas.");
+  event.searchParams.set("details", "Join us for the Shashthi Purthi Sambhrama of S Srinivas.");
   event.searchParams.set("location", eventDetails.venue);
   event.searchParams.set("ctz", "Asia/Kolkata");
   const icsContent = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//S Srinivas Shashtipoorthi//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
     "DTSTART;TZID=Asia/Kolkata:20270124T090000", "DTEND;TZID=Asia/Kolkata:20270124T143000",
-    "SUMMARY:Shashtipoorthi Mahotsava — S Srinivas", "LOCATION:Subramanya Matha\\, Basvanguddi",
-    "DESCRIPTION:Join us to celebrate the Shashtipoorthi of S Srinivas.", "END:VEVENT", "END:VCALENDAR",
+    "SUMMARY:Shashthi Purthi Sambhrama — S Srinivas", "LOCATION:Sri Subrahmanya Matha\\, Mallikarjuna Temple Street\\, Near APS College\\, N R Colony\\, Basavanagudi\\, Bangalore 560 004",
+    "DESCRIPTION:Join us for the Shashthi Purthi Sambhrama of S Srinivas.", "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   const file = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
   if (typeof window === "undefined") return event.href;
