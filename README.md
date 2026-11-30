@@ -1,29 +1,40 @@
-# Welcome to your Lovable project
+# Shashthi Purthi Sambhrama invitation
 
-This project was built with [Lovable](https://lovable.dev).
+Mobile-friendly bilingual invitation and RSVP site for S Srinivas's celebration on Sunday, 24 January 2027.
 
-## Build with Lovable
+## Connect RSVP responses to Google Sheets
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+The site sends RSVP submissions to a Google Apps Script web app. The spreadsheet is the source of truth; until the web app URL is configured, the site reports that an RSVP was not saved.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+1. Create a Google Sheet for the guest list.
+2. In the sheet, open **Extensions → Apps Script** and replace the editor contents with `google-apps-script/Code.gs`.
+3. In Apps Script, open **Project Settings → Script properties** and add:
+   - `SPREADSHEET_ID`: the value between `/d/` and `/edit` in the Sheet URL.
+   - `ADMIN_PASSWORD`: a strong password for the organizer view.
+4. Choose **Deploy → New deployment → Web app**. Set **Execute as** to your account and **Who has access** to **Anyone**, then deploy and authorize the requested Google permissions.
+5. Copy the deployment URL ending in `/exec`. Add it to the app's server environment as `RSVP_APPS_SCRIPT_URL`, then publish the app again.
+6. Submit a test RSVP and confirm it appears in the sheet. Use the **Organiser** link in the invitation footer and the password from step 3 to review responses or download the `.xlsx` file.
 
-## Development
+The public app only accepts the organizer password for guest-list and export requests. Keep the Apps Script deployment URL in server configuration; do not put it in browser code.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Optional self-hosted Express + ExcelJS service
+
+The separate `express-alternative/server.cjs` service stores responses in a local `rsvp.xlsx` file. It is an alternative to Google Sheets and is not connected to the hosted invitation automatically.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+cd express-alternative
+npm init -y
+npm install express exceljs
+RSVP_ADMIN_PASSWORD='choose-a-strong-password' RSVP_FILE='./rsvp.xlsx' node server.cjs
 ```
 
-## Built with
+It listens on port `3001` by default (`RSVP_PORT` changes the port). Its RSVP endpoint is `POST /api/rsvp`; organizer routes are `GET /api/admin/guests` and `GET /api/admin/export`, protected by the `x-organizer-password` request header. Keep the server private, use HTTPS when exposed, and back up the workbook.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Local development
+
+The website uses TanStack Start, React, TypeScript, and Tailwind CSS. Install dependencies with Bun and start the development server:
+
+```sh
+bun install
+bun run dev
+```
