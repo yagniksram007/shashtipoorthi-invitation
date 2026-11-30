@@ -56,9 +56,12 @@ const COPY = {
     seconds: "Seconds",
     countLabel: "A new chapter begins in",
     inviteLabel: "With love & blessings",
+    invitationGrace: "With the grace of Shri Hari Vayu Guru",
     invitationHeading: "Cordially invite you to celebrate",
-    invitationMessage:
-      "With the grace of Shri HariVayuGuru, S Sunanda Murthy, Lakshmi Murthy and Venkata Krishna cordially invite you to the “Shashthi Purthi Sambhrama” of our youngest brother, S Srinivas, along with Veena Srinivas, on Sunday, 24 January 2027, at Sri Subrahmanya Matha, Mallikarjuna Temple Street, Near APS College, N R Colony, Basavanagudi, Bangalore 560 004.",
+    invitationEvent: "Shashthi Purthi Sambhrama",
+    invitationMessage: "of our youngest brother, S Srinivas, along with Veena Srinivas",
+    invitationDate: "Sunday · 24 January 2027",
+    invitationLocation: "Sri Subrahmanya Matha · Basavanagudi, Bengaluru",
     couple: "S Sunanda Murthy · Lakshmi Murthy · Venkata Krishna",
     programme: "The day's programme",
     programmeNote: "We look forward to celebrating together",
@@ -69,7 +72,7 @@ const COPY = {
     scheduleExtra: "There is room here for more programme details.",
     place: "A place close to our hearts",
     venueName: "Sri Subrahmanya Matha",
-    address: "Mallikarjuna Temple Street, Near APS College, N R Colony, Basavanagudi, Bangalore 560 004.",
+    address: "Mallikarjuna Temple Street · Near APS College · Basavanagudi, Bengaluru",
     directions: "Get directions",
     rsvpPrompt: "Please let us know",
     rsvpTitle: "Will you join us?",
@@ -152,9 +155,12 @@ const COPY = {
     seconds: "ಸೆಕೆಂಡುಗಳು",
     countLabel: "ಹೊಸ ಅಧ್ಯಾಯಕ್ಕೆ ಕ್ಷಣಗಣನೆ",
     inviteLabel: "ಪ್ರೀತಿ ಮತ್ತು ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
-    invitationHeading: "ಸಂಭ್ರಮಕ್ಕೆ ಆತ್ಮೀಯ ಆಹ್ವಾನ",
-    invitationMessage:
-      "ಶ್ರೀ ಹರಿವಾಯುಗುರುವಿನ ಅನುಗ್ರಹದೊಂದಿಗೆ, ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ, ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ ಮತ್ತು ವೆಂಕಟ ಕೃಷ್ಣರು ತಮ್ಮ ಕಿರಿಯ ಸಹೋದರರಾದ ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಹಾಗೂ ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಅವರ “ಷಷ್ಟಿ ಪೂರ್ತಿ ಸಂಭ್ರಮ”ಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತಾರೆ. ಭಾನುವಾರ, 24 ಜನವರಿ 2027ರಂದು ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ, ಮಲ್ಲಿಕಾರ್ಜುನ ಟೆಂಪಲ್ ಸ್ಟ್ರೀಟ್, ಎಪಿಎಸ್ ಕಾಲೇಜು ಹತ್ತಿರ, ಎನ್. ಆರ್. ಕಾಲೋನಿ, ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು 560 004ರಲ್ಲಿ ನಡೆಯುವ ಸಮಾರಂಭಕ್ಕೆ ದಯವಿಟ್ಟು ಆಗಮಿಸಿ.",
+    invitationGrace: "ಶ್ರೀ ಹರಿವಾಯು ಗುರುವಿನ ಅನುಗ್ರಹದೊಂದಿಗೆ",
+    invitationHeading: "ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತಾರೆ",
+    invitationEvent: "ಷಷ್ಟಿ ಪೂರ್ತಿ ಸಂಭ್ರಮ",
+    invitationMessage: "ತಮ್ಮ ಕಿರಿಯ ಸಹೋದರರಾದ ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಹಾಗೂ ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಅವರ",
+    invitationDate: "ಭಾನುವಾರ · 24 ಜನವರಿ 2027",
+    invitationLocation: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
     couple: "ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ · ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ · ವೆಂಕಟ ಕೃಷ್ಣ",
     programme: "ಸಮಾರಂಭದ ಕಾರ್ಯಕ್ರಮ",
     programmeNote: "ಒಟ್ಟಾಗಿ ಸಂಭ್ರಮಿಸಲು ಎದುರುನೋಡುತ್ತಿದ್ದೇವೆ",
@@ -165,7 +171,7 @@ const COPY = {
     scheduleExtra: "ಇಲ್ಲಿ ಹೆಚ್ಚಿನ ಕಾರ್ಯಕ್ರಮ ವಿವರಗಳನ್ನು ಸೇರಿಸಬಹುದು.",
     place: "ನಮ್ಮ ಮನದ ಹತ್ತಿರದ ಸ್ಥಳ",
     venueName: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ",
-    address: "ಮಲ್ಲಿಕಾರ್ಜುನ ಟೆಂಪಲ್ ಸ್ಟ್ರೀಟ್, ಎಪಿಎಸ್ ಕಾಲೇಜು ಹತ್ತಿರ, ಎನ್. ಆರ್. ಕಾಲೋನಿ, ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು 560 004.",
+    address: "ಮಲ್ಲಿಕಾರ್ಜುನ ಟೆಂಪಲ್ ಸ್ಟ್ರೀಟ್ · ಎಪಿಎಸ್ ಕಾಲೇಜು ಹತ್ತಿರ · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
     directions: "ದಾರಿ ನೋಡಿ",
     rsvpPrompt: "ದಯವಿಟ್ಟು ತಿಳಿಸಿ",
     rsvpTitle: "ನೀವು ನಮ್ಮೊಂದಿಗೆ ಸೇರುವಿರಾ?",
@@ -455,11 +461,14 @@ function InvitationContent({
     <>
       <section id="invitation" className="scroll-mt-12 border-b border-border/60 bg-background px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm text-accent">{t.inviteLabel}</p>
-          <h2 className="mt-4 font-serif text-3xl leading-tight text-primary sm:text-5xl">{t.invitationHeading}</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">{t.invitationMessage}</p>
+          <p className="mx-auto mb-7 inline-flex border-y border-secondary/80 px-5 py-3 font-serif text-lg leading-relaxed text-accent sm:text-xl">{t.invitationGrace}</p>
+          <p className="font-serif text-xl leading-relaxed text-foreground sm:text-2xl">{t.couple}</p>
+          <p className="mt-5 text-sm text-accent sm:text-base">{t.invitationHeading}</p>
+          <h2 className="mt-2 font-serif text-3xl leading-tight text-primary sm:text-5xl">{t.invitationEvent}</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{t.invitationMessage}</p>
           <div className="ceremonial-rule mt-7 text-xl text-secondary" aria-hidden="true">✧</div>
-          <p className="mt-5 font-serif text-xl text-foreground sm:text-2xl">{t.couple}</p>
+          <p className="mt-5 text-sm text-foreground sm:text-base">{t.invitationDate}</p>
+          <p className="mt-1 text-sm text-muted-foreground sm:text-base">{t.invitationLocation}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild variant="outline" className="gap-2 rounded-full bg-background/70"><a href={calendarLink} download="s-srinivas-shashtipoorthi.ics"><CalendarPlus aria-hidden="true" className="size-4" />{t.calendar}</a></Button>
             <Button asChild variant="secondary" className="gap-2 rounded-full"><a href={whatsappLink} target="_blank" rel="noreferrer"><Share2 aria-hidden="true" className="size-4" />{t.share}<ExternalLink aria-hidden="true" className="size-3.5" /></a></Button>
