@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { responseSchema } from "@/lib/rsvp";
+import { eventProgram, responseSchema } from "@/lib/rsvp";
 
 const validRsvp = {
   name: "Yagnik",
@@ -23,5 +23,16 @@ describe("RSVP attendance choices", () => {
     expect(responseSchema.safeParse({ ...validRsvp, attending: "Yes" }).success).toBe(true);
     expect(responseSchema.safeParse({ ...validRsvp, attending: "No" }).success).toBe(true);
     expect(responseSchema.safeParse({ ...validRsvp, attending: "Maybe" }).success).toBe(false);
+  });
+});
+
+describe("celebration program", () => {
+  it("includes the four supplied ceremony times and events", () => {
+    expect(eventProgram.map(({ time, meridiem, title }) => `${time} ${meridiem} — ${title.en}`)).toEqual([
+      "07:30 AM — Puja, Markandeya Homa",
+      "10:00 AM — Avabhrutha Snana / Mangala Snana",
+      "11:15 AM — Mangalya Dharane",
+      "12:30 PM — Bhojana Prasada",
+    ]);
   });
 });

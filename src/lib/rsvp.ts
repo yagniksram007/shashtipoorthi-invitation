@@ -75,3 +75,10 @@ export const eventDetails = {
   venue: "Sri Subrahmanya Matha, Mallikarjuna Temple Street, Near APS College, N R Colony, Basavanagudi, Bangalore 560 004",
   title: "Shashthi Purthi Sambhrama — S Srinivas",
 };
+
+export const eventProgram = [
+  { time: "07:30", meridiem: "AM", title: { en: "Puja, Markandeya Homa", kn: "ಪೂಜೆ, ಮಾರ್ಕಂಡೇಯ ಹೋಮ" } },
+  { time: "10:00", meridiem: "AM", title: { en: "Avabhrutha Snana / Mangala Snana", kn: "ಅವಭೃತ ಸ್ನಾನ / ಮಂಗಳ ಸ್ನಾನ" } },
+  { time: "11:15", meridiem: "AM", title: { en: "Mangalya Dharane", kn: "ಮಾಂಗಲ್ಯ ಧಾರಣೆ" } },
+  { time: "12:30", meridiem: "PM", title: { en: "Bhojana Prasada", kn: "ಭೋಜನ ಪ್ರಸಾದ" } },
+] as const;

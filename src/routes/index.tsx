@@ -28,6 +28,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   calculateTotalGuests,
   eventDetails,
+  eventProgram,
   responseSchema,
   toSpreadsheetRow,
   type RsvpInput,
@@ -57,19 +58,15 @@ const COPY = {
     countLabel: "A new chapter begins in",
     inviteLabel: "With love & blessings",
     invitationGrace: "With the grace of Shri Hari Vayu Guru",
-    invitationHeading: "Cordially invite you to celebrate",
+    invitationHeading: "With grateful hearts, we invite you to join the celebrations.",
     invitationEvent: "Shashthi Purthi Sambhrama",
     invitationMessage: "of our youngest brother, S Srinivas, along with Veena Srinivas",
+    invitationBlessing: "Please grace this traditional ceremony and bless “Cheeni” with a long, healthy, happy life.",
     invitationDate: "Sunday · 24 January 2027",
     invitationLocation: "Sri Subrahmanya Matha · Basavanagudi, Bengaluru",
     couple: "S Sunanda Murthy · Lakshmi Murthy · Venkata Krishna",
-    programme: "The day's programme",
+    programme: "Program",
     programmeNote: "We look forward to celebrating together",
-    ceremony: "Pooja & ceremony",
-    ceremonyHint: "Join us for the morning rituals",
-    lunch: "Lunch",
-    lunchHint: "A festive meal with family & friends",
-    scheduleExtra: "There is room here for more programme details.",
     place: "A place close to our hearts",
     venueName: "Sri Subrahmanya Matha",
     address: "Mallikarjuna Temple Street · Near APS College · Basavanagudi, Bengaluru",
@@ -156,19 +153,15 @@ const COPY = {
     countLabel: "ಹೊಸ ಅಧ್ಯಾಯಕ್ಕೆ ಕ್ಷಣಗಣನೆ",
     inviteLabel: "ಪ್ರೀತಿ ಮತ್ತು ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
     invitationGrace: "ಶ್ರೀ ಹರಿವಾಯು ಗುರುವಿನ ಅನುಗ್ರಹದೊಂದಿಗೆ",
-    invitationHeading: "ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತಾರೆ",
+    invitationHeading: "ಕೃತಜ್ಞ ಹೃದಯಗಳಿಂದ, ನಮ್ಮ ಸಂಭ್ರಮದಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಲು ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
     invitationEvent: "ಷಷ್ಟಿ ಪೂರ್ತಿ ಸಂಭ್ರಮ",
     invitationMessage: "ತಮ್ಮ ಕಿರಿಯ ಸಹೋದರರಾದ ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಹಾಗೂ ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಅವರ",
+    invitationBlessing: "ಈ ಸಾಂಪ್ರದಾಯಿಕ ಸಮಾರಂಭಕ್ಕೆ ಆಗಮಿಸಿ, “ಚೀನಿ” ಅವರಿಗೆ ದೀರ್ಘ, ಆರೋಗ್ಯಪೂರ್ಣ ಮತ್ತು ಸಂತೋಷದ ಜೀವನಕ್ಕಾಗಿ ಆಶೀರ್ವದಿಸಬೇಕಾಗಿ ವಿನಂತಿ.",
     invitationDate: "ಭಾನುವಾರ · 24 ಜನವರಿ 2027",
     invitationLocation: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
     couple: "ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ · ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ · ವೆಂಕಟ ಕೃಷ್ಣ",
     programme: "ಸಮಾರಂಭದ ಕಾರ್ಯಕ್ರಮ",
     programmeNote: "ಒಟ್ಟಾಗಿ ಸಂಭ್ರಮಿಸಲು ಎದುರುನೋಡುತ್ತಿದ್ದೇವೆ",
-    ceremony: "ಪೂಜೆ ಮತ್ತು ಸಮಾರಂಭ",
-    ceremonyHint: "ಬೆಳಗಿನ ಪೂಜಾ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಿ",
-    lunch: "ಮಧ್ಯಾಹ್ನದ ಊಟ",
-    lunchHint: "ಬಂಧುಮಿತ್ರರೊಂದಿಗೆ ಹಬ್ಬದ ಊಟ",
-    scheduleExtra: "ಇಲ್ಲಿ ಹೆಚ್ಚಿನ ಕಾರ್ಯಕ್ರಮ ವಿವರಗಳನ್ನು ಸೇರಿಸಬಹುದು.",
     place: "ನಮ್ಮ ಮನದ ಹತ್ತಿರದ ಸ್ಥಳ",
     venueName: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ",
     address: "ಮಲ್ಲಿಕಾರ್ಜುನ ಟೆಂಪಲ್ ಸ್ಟ್ರೀಟ್ · ಎಪಿಎಸ್ ಕಾಲೇಜು ಹತ್ತಿರ · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
@@ -466,6 +459,7 @@ function InvitationContent({
           <p className="mt-5 text-sm text-accent sm:text-base">{t.invitationHeading}</p>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-primary sm:text-5xl">{t.invitationEvent}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{t.invitationMessage}</p>
+          <p className="mx-auto mt-3 max-w-2xl font-serif text-base leading-7 text-accent sm:text-lg">{t.invitationBlessing}</p>
           <div className="ceremonial-rule mt-7 text-xl text-secondary" aria-hidden="true">✧</div>
           <p className="mt-5 text-sm text-foreground sm:text-base">{t.invitationDate}</p>
           <p className="mt-1 text-sm text-muted-foreground sm:text-base">{t.invitationLocation}</p>
@@ -481,10 +475,8 @@ function InvitationContent({
           <p className="text-sm text-accent">{t.programmeNote}</p>
           <h2 id="schedule-heading" className="mt-2 font-serif text-3xl text-primary sm:text-4xl">{t.programme}</h2>
           <div className="mt-9 grid gap-5 text-left sm:grid-cols-2">
-            <ScheduleEntry time="9:00" meridiem="AM" title={t.ceremony} description={t.ceremonyHint} />
-            <ScheduleEntry time="12:30" meridiem="PM" title={t.lunch} description={t.lunchHint} />
+            {eventProgram.map((item) => <ScheduleEntry key={item.time} time={item.time} meridiem={item.meridiem} title={item.title[language]} />)}
           </div>
-          <p className="mt-5 text-sm text-muted-foreground">{t.scheduleExtra}</p>
         </div>
       </section>
 
@@ -683,10 +675,10 @@ function OrganizerContent({ language, t, onBack }: { language: Language; t: (typ
   );
 }
 
-function ScheduleEntry({ time, meridiem, title, description }: { time: string; meridiem: string; title: string; description: string }) {
+function ScheduleEntry({ time, meridiem, title }: { time: string; meridiem: string; title: string }) {
   return <article className="flex items-center gap-4 border-y border-border/80 px-1 py-5 sm:gap-6 sm:py-7">
     <div className="min-w-24 border-r border-border/80 pr-4 text-center sm:min-w-32 sm:pr-6"><p className="font-serif text-3xl text-primary">{time}</p><span className="text-xs text-muted-foreground">{meridiem}</span></div>
-    <div><h3 className="font-serif text-2xl text-foreground sm:text-3xl">{title}</h3><p className="mt-1 text-sm text-muted-foreground">{description}</p></div>
+    <div className="min-w-0"><h3 className="font-serif text-2xl text-foreground sm:text-3xl">{title}</h3></div>
   </article>;
 }
 
