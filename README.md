@@ -15,6 +15,8 @@ The site sends RSVP submissions to a Google Apps Script web app. The spreadsheet
 5. Copy the deployment URL ending in `/exec`. Add it to the app's server environment as `RSVP_APPS_SCRIPT_URL`, then publish the app again.
 6. Submit a test RSVP and confirm it appears in the sheet. Use the **Organiser** link in the invitation footer and the password from step 3 to review responses or download the `.xlsx` file.
 
+The RSVP sheet stores Timestamp, Name, Gotra, Phone, Relationship, Attending, Adults, Children, Seniors, Total Guests, and Blessing Message. The Apps Script updates an existing RSVP sheet to these columns when it next receives a request; redeploy the Apps Script after replacing its code.
+
 The public app only accepts the organizer password for guest-list and export requests. Keep the Apps Script deployment URL in server configuration; do not put it in browser code.
 
 ## Optional self-hosted Express + ExcelJS service

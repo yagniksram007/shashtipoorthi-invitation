@@ -1,20 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { eventProgram, responseSchema } from "@/lib/rsvp";
+import { eventProgram, responseSchema, toSpreadsheetRow } from "@/lib/rsvp";
 
 const validRsvp = {
   name: "Yagnik",
+  gotra: "Bharadwaja",
   phone: "+91 98765 43210",
   relationship: "Family / Relative",
   attending: "Yes",
   adults: 1,
   children: 0,
   seniors: 0,
-  dietaryNote: "",
-  outsideUdupi: false,
-  travellingFrom: "",
-  accommodationNeeded: false,
-  arrival: "Morning ceremony",
   message: "",
 };
 
@@ -23,6 +19,27 @@ describe("RSVP attendance choices", () => {
     expect(responseSchema.safeParse({ ...validRsvp, attending: "Yes" }).success).toBe(true);
     expect(responseSchema.safeParse({ ...validRsvp, attending: "No" }).success).toBe(true);
     expect(responseSchema.safeParse({ ...validRsvp, attending: "Maybe" }).success).toBe(false);
+  });
+
+  it("requires a Gotra", () => {
+    expect(responseSchema.safeParse({ ...validRsvp, gotra: "" }).success).toBe(false);
+  });
+
+  it("requires guest counts for a Yes response", () => {
+    expect(responseSchema.safeParse({ ...validRsvp, adults: 0 }).success).toBe(false);
+  });
+
+  it("keeps the blessing message and clears guest counts for a No response", () => {
+    const parsed = responseSchema.parse({ ...validRsvp, attending: "No", message: "Blessings to Cheeni" });
+    expect(toSpreadsheetRow(parsed)).toMatchObject({
+      gotra: "Bharadwaja",
+      attending: "No",
+      adults: 0,
+      children: 0,
+      seniors: 0,
+      totalGuests: 0,
+      message: "Blessings to Cheeni",
+    });
   });
 });
 

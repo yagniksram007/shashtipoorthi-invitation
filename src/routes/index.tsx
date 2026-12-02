@@ -22,7 +22,6 @@ import { useEffect, useId, useMemo, useState } from "react";
 
 import lampImage from "@/assets/shashtipoorthi-lamp.jpg";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -72,10 +71,12 @@ const COPY = {
     address: "Mallikarjuna Temple Street · Near APS College · Basavanagudi, Bengaluru",
     directions: "Get directions",
     rsvpPrompt: "Please let us know",
-    rsvpTitle: "Will you join us?",
-    rsvpDescription: "Your reply helps our family prepare a warm welcome. To help us plan smoothly, we kindly ask one member of each family to submit a single RSVP on behalf of the household.",
-    name: "Full name",
+    rsvpTitle: "Please let us know your auspicious presence",
+    rsvpDescription: "Kindly share these details; one response from each family is appreciated.",
+    name: "Name",
     namePlaceholder: "Your name",
+    gotra: "Gotra",
+    gotraPlaceholder: "Your Gotra",
     phone: "Phone number (WhatsApp)",
     phonePlaceholder: "+91 98765 43210",
     relationship: "Your relationship to the family",
@@ -84,25 +85,15 @@ const COPY = {
     friend: "Friend",
     neighbour: "Neighbour",
     colleague: "Colleague",
-    attending: "Will you be attending?",
+    attending: "Please confirm your graceful presence",
     yes: "Yes",
     no: "No",
-    maybe: "Maybe",
     guestsHeading: "Guests in your party",
     adults: "Adults",
     children: "Children",
     seniors: "Senior citizens",
     total: "Total guests",
-    dietary: "Dietary note",
-    dietaryPlaceholder: "Vegetarian or any special requirements",
-    traveling: "Are you travelling from outside Bangalore?",
-    travelingFrom: "Travelling from",
-    travelingFromPlaceholder: "Town or city",
-    accommodation: "We may need help with accommodation",
-    arrival: "Expected arrival",
-    morning: "Morning ceremony · 9:00 AM",
-    lunchOnly: "Lunch only · 12:30 PM",
-    message: "A blessing or message for S Srinivas (optional)",
+    message: "A blessing message for S Srinivas (optional)",
     messagePlaceholder: "Write a few heartfelt words…",
     submit: "Send my RSVP",
     saving: "Saving your RSVP…",
@@ -111,10 +102,11 @@ const COPY = {
     savedTitle: "Thank you for your reply",
     saveError: "Your RSVP was not saved. Please check your connection and try again.",
     required: "Please complete this field.",
+    gotraRequired: "Please enter your Gotra.",
+    gotraTooLong: "Please keep your Gotra under 100 characters.",
     invalidPhone: "Please enter a valid phone number, including your country code.",
     invalidCount: "Please enter a whole number from 0 to 40.",
     guestsRequired: "Please add at least one guest.",
-    travelRequired: "Please tell us where you are travelling from.",
     back: "Back to the invitation",
     familyFooter: "With best compliments from S Srinivas, Veena Srinivas and family.",
     calendar: "Add to calendar",
@@ -131,7 +123,13 @@ const COPY = {
     statsResponses: "Responses",
     statsConfirmed: "Confirmed guests",
     statsPeople: "Adults · children · seniors",
-    statsStays: "Need accommodation",
+    adminName: "Name",
+    adminGotra: "Gotra",
+    adminPhone: "Phone",
+    adminRelationship: "Relationship",
+    adminAttending: "Presence",
+    adminGuests: "Guests",
+    adminBlessing: "Blessing message",
     guestList: "Guest responses",
     searchGuests: "Search by name, phone, or town",
     noGuests: "No matching guests.",
@@ -167,10 +165,12 @@ const COPY = {
     address: "ಮಲ್ಲಿಕಾರ್ಜುನ ಟೆಂಪಲ್ ಸ್ಟ್ರೀಟ್ · ಎಪಿಎಸ್ ಕಾಲೇಜು ಹತ್ತಿರ · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
     directions: "ದಾರಿ ನೋಡಿ",
     rsvpPrompt: "ದಯವಿಟ್ಟು ತಿಳಿಸಿ",
-    rsvpTitle: "ನೀವು ನಮ್ಮೊಂದಿಗೆ ಸೇರುವಿರಾ?",
-    rsvpDescription: "ನಿಮ್ಮ ಉತ್ತರ ನಮ್ಮ ಕುಟುಂಬವು ಆತ್ಮೀಯ ಸ್ವಾಗತಕ್ಕೆ ಸಿದ್ಧರಾಗಲು ನೆರವಾಗುತ್ತದೆ. ವ್ಯವಸ್ಥೆ ಸುಗಮವಾಗಲು ಮತ್ತು ಗೊಂದಲ ತಪ್ಪಿಸಲು, ಪ್ರತಿ ಕುಟುಂಬದಿಂದ ಒಬ್ಬರು ಮಾತ್ರ ಎಲ್ಲರ ಪರವಾಗಿ ಒಂದೇ ಉತ್ತರವನ್ನು ಕಳುಹಿಸಬೇಕಾಗಿ ವಿನಂತಿಸುತ್ತೇವೆ.",
-    name: "ಪೂರ್ಣ ಹೆಸರು",
+    rsvpTitle: "ನಿಮ್ಮ ಮಂಗಳಕರ ಆಗಮನವನ್ನು ದಯವಿಟ್ಟು ತಿಳಿಸಿ",
+    rsvpDescription: "ದಯವಿಟ್ಟು ಈ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ; ಪ್ರತಿ ಕುಟುಂಬದಿಂದ ಒಂದೇ ಉತ್ತರವನ್ನು ಕಳುಹಿಸಿದರೆ ಸಾಕು.",
+    name: "ಹೆಸರು",
     namePlaceholder: "ನಿಮ್ಮ ಹೆಸರು",
+    gotra: "ಗೋತ್ರ",
+    gotraPlaceholder: "ನಿಮ್ಮ ಗೋತ್ರ",
     phone: "ದೂರವಾಣಿ ಸಂಖ್ಯೆ (ವಾಟ್ಸಾಪ್)",
     phonePlaceholder: "+91 98765 43210",
     relationship: "ಕುಟುಂಬದೊಂದಿಗೆ ನಿಮ್ಮ ಸಂಬಂಧ",
@@ -179,25 +179,15 @@ const COPY = {
     friend: "ಸ್ನೇಹಿತರು",
     neighbour: "ನೆರೆಹೊರೆಯವರು",
     colleague: "ಸಹೋದ್ಯೋಗಿಗಳು",
-    attending: "ನೀವು ಸಮಾರಂಭಕ್ಕೆ ಬರುವಿರಾ?",
+    attending: "ನಿಮ್ಮ ಶುಭ ಆಗಮನವನ್ನು ಖಚಿತಪಡಿಸಿ",
     yes: "ಹೌದು",
     no: "ಇಲ್ಲ",
-    maybe: "ಬಹುಶಃ",
     guestsHeading: "ನಿಮ್ಮೊಂದಿಗೆ ಬರುವವರು",
     adults: "ವಯಸ್ಕರು",
     children: "ಮಕ್ಕಳು",
     seniors: "ಹಿರಿಯ ನಾಗರಿಕರು",
     total: "ಒಟ್ಟು ಅತಿಥಿಗಳು",
-    dietary: "ಆಹಾರದ ಸೂಚನೆ",
-    dietaryPlaceholder: "ಸಸ್ಯಾಹಾರ ಅಥವಾ ವಿಶೇಷ ಅವಶ್ಯಕತೆ",
-    traveling: "ನೀವು ಬೆಂಗಳೂರಿನ ಹೊರಗಿನಿಂದ ಪ್ರಯಾಣಿಸುತ್ತೀರಾ?",
-    travelingFrom: "ಎಲ್ಲಿಂದ ಬರುತ್ತೀರಿ",
-    travelingFromPlaceholder: "ಊರು ಅಥವಾ ನಗರ",
-    accommodation: "ವಸತಿಗೆ ಸಹಾಯ ಬೇಕಾಗಬಹುದು",
-    arrival: "ನಿರೀಕ್ಷಿತ ಆಗಮನ",
-    morning: "ಬೆಳಗಿನ ಸಮಾರಂಭ · ಬೆಳಗ್ಗೆ 9:00",
-    lunchOnly: "ಮಧ್ಯಾಹ್ನದ ಊಟ ಮಾತ್ರ · 12:30",
-    message: "ಶ್ರೀನಿವಾಸ್ ಅವರಿಗೆ ನಿಮ್ಮ ಶುಭಾಶಯ (ಐಚ್ಛಿಕ)",
+    message: "ಶ್ರೀನಿವಾಸ್ ಅವರಿಗೆ ಆಶೀರ್ವಾದದ ಸಂದೇಶ (ಐಚ್ಛಿಕ)",
     messagePlaceholder: "ಮನದ ಮಾತನ್ನು ಬರೆಯಿರಿ…",
     submit: "ನನ್ನ ಉತ್ತರ ಕಳುಹಿಸಿ",
     saving: "ನಿಮ್ಮ ಉತ್ತರ ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
@@ -206,10 +196,11 @@ const COPY = {
     savedTitle: "ಉತ್ತರಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು",
     saveError: "ನಿಮ್ಮ ಉತ್ತರ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     required: "ದಯವಿಟ್ಟು ಈ ವಿವರವನ್ನು ತುಂಬಿ.",
+    gotraRequired: "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಗೋತ್ರವನ್ನು ನಮೂದಿಸಿ.",
+    gotraTooLong: "ಗೋತ್ರವನ್ನು 100 ಅಕ್ಷರಗಳೊಳಗೆ ನಮೂದಿಸಿ.",
     invalidPhone: "ದೇಶದ ಕೋಡ್ ಸೇರಿಸಿ ಸರಿಯಾದ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.",
     invalidCount: "ದಯವಿಟ್ಟು 0 ರಿಂದ 40 ರವರೆಗಿನ ಪೂರ್ಣ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",
     guestsRequired: "ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಬ್ಬ ಅತಿಥಿಯನ್ನು ಸೇರಿಸಿ.",
-    travelRequired: "ನೀವು ಪ್ರಯಾಣಿಸುವ ಊರನ್ನು ತಿಳಿಸಿ.",
     back: "ಆಮಂತ್ರಣಕ್ಕೆ ಹಿಂತಿರುಗಿ",
     familyFooter: "ಎಸ್. ಶ್ರೀನಿವಾಸ್, ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಮತ್ತು ಕುಟುಂಬದವರ ಶುಭಾಶಯಗಳೊಂದಿಗೆ.",
     calendar: "ದಿನಚರಿಗೆ ಸೇರಿಸಿ",
@@ -226,7 +217,13 @@ const COPY = {
     statsResponses: "ಪ್ರತಿಕ್ರಿಯೆಗಳು",
     statsConfirmed: "ದೃಢಪಡಿಸಿದ ಅತಿಥಿಗಳು",
     statsPeople: "ವಯಸ್ಕರು · ಮಕ್ಕಳು · ಹಿರಿಯರು",
-    statsStays: "ವಸತಿ ಬೇಕಾದವರು",
+    adminName: "ಹೆಸರು",
+    adminGotra: "ಗೋತ್ರ",
+    adminPhone: "ದೂರವಾಣಿ",
+    adminRelationship: "ಸಂಬಂಧ",
+    adminAttending: "ಆಗಮನ",
+    adminGuests: "ಅತಿಥಿಗಳು",
+    adminBlessing: "ಆಶೀರ್ವಾದದ ಸಂದೇಶ",
     guestList: "ಅತಿಥಿಗಳ ಪ್ರತಿಕ್ರಿಯೆ",
     searchGuests: "ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಊರನ್ನು ಹುಡುಕಿ",
     noGuests: "ಹೊಂದುವ ಅತಿಥಿಗಳಿಲ್ಲ.",
@@ -252,17 +249,13 @@ export const Route = createFileRoute("/")({
 
 const initialValues: RsvpInput = {
   name: "",
+  gotra: "",
   phone: "",
   relationship: "Family / Relative",
   attending: "Yes",
   adults: 1,
   children: 0,
   seniors: 0,
-  dietaryNote: "",
-  outsideUdupi: false,
-  travellingFrom: "",
-  accommodationNeeded: false,
-  arrival: "Morning ceremony",
   message: "",
 };
 
@@ -448,7 +441,7 @@ function InvitationContent({
   changeField: <K extends FieldKey>(key: K, value: RsvpInput[K]) => void;
   sendRsvp: (event: React.FormEvent<HTMLFormElement>) => void;
 }) {
-  const isAttending = values.attending !== "No";
+  const isAttending = values.attending === "Yes";
 
   return (
     <>
@@ -509,13 +502,15 @@ function InvitationContent({
             <form className="ceremonial-frame space-y-6 bg-card p-6 sm:p-10" onSubmit={sendRsvp} noValidate aria-describedby={submitError ? "rsvp-submit-error" : undefined}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <FormTextField id="guest-name" label={t.name} name="name" value={values.name} placeholder={t.namePlaceholder} autoComplete="name" required error={errors.name ? getFieldError(errors.name, t) : undefined} onChange={(value) => changeField("name", value)} />
-                <FormTextField id="guest-phone" label={t.phone} name="phone" value={values.phone} placeholder={t.phonePlaceholder} autoComplete="tel" type="tel" required error={errors.phone ? getFieldError(errors.phone, t) : undefined} onChange={(value) => changeField("phone", value)} />
+                <FormTextField id="guest-gotra" label={t.gotra} name="gotra" value={values.gotra} placeholder={t.gotraPlaceholder} required error={errors.gotra ? getFieldError(errors.gotra, t) : undefined} onChange={(value) => changeField("gotra", value)} />
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
+                <FormTextField id="guest-phone" label={t.phone} name="phone" value={values.phone} placeholder={t.phonePlaceholder} autoComplete="tel" type="tel" required error={errors.phone ? getFieldError(errors.phone, t) : undefined} onChange={(value) => changeField("phone", value)} />
                 <SelectField id="guest-relationship" label={t.relationship} value={values.relationship} options={[["Family / Relative", t.family], ["Friend", t.friend], ["Neighbour", t.neighbour], ["Colleague", t.colleague]]} onChange={(value) => changeField("relationship", value as RsvpInput["relationship"])} />
-                <SelectField id="guest-attending" label={t.attending} value={values.attending} options={[["Yes", t.yes], ["No", t.no]]} onChange={(value) => changeField("attending", value as RsvpInput["attending"])} />
               </div>
+
+              <SelectField id="guest-attending" label={t.attending} value={values.attending} options={[["Yes", t.yes], ["No", t.no]]} onChange={(value) => changeField("attending", value as RsvpInput["attending"])} />
 
               {isAttending && (
                 <fieldset className="border-t border-border/70 pt-5">
@@ -531,21 +526,6 @@ function InvitationContent({
                   </div>
                   {errors.adults === "guestRequired" && <p role="alert" className="mt-2 text-sm text-destructive">{t.guestsRequired}</p>}
                 </fieldset>
-              )}
-
-              {isAttending && (
-                <>
-                  <FormTextField id="guest-dietary" label={t.dietary} name="dietaryNote" value={values.dietaryNote} placeholder={t.dietaryPlaceholder} error={errors.dietaryNote ? t.required : undefined} onChange={(value) => changeField("dietaryNote", value)} />
-                  <fieldset>
-                    <legend className="mb-3 font-medium">{t.traveling}</legend>
-                    <div className="flex gap-2" role="group" aria-label={t.traveling}>
-                      <ChoiceButton text={t.no} pressed={!values.outsideUdupi} onClick={() => changeField("outsideUdupi", false)} />
-                      <ChoiceButton text={t.yes} pressed={values.outsideUdupi} onClick={() => changeField("outsideUdupi", true)} />
-                    </div>
-                    {values.outsideUdupi && <div className="mt-4 space-y-4"><FormTextField id="guest-travelling-from" label={t.travelingFrom} name="travellingFrom" value={values.travellingFrom} placeholder={t.travelingFromPlaceholder} required error={errors.travellingFrom ? getFieldError(errors.travellingFrom, t) : undefined} onChange={(value) => changeField("travellingFrom", value)} /><CheckField id="guest-accommodation" text={t.accommodation} checked={values.accommodationNeeded} onChange={(checked) => changeField("accommodationNeeded", checked)} /></div>}
-                  </fieldset>
-                  <SelectField id="guest-arrival" label={t.arrival} value={values.arrival} options={[["Morning ceremony", t.morning], ["Only lunch", t.lunchOnly]]} onChange={(value) => changeField("arrival", value as RsvpInput["arrival"])} />
-                </>
               )}
 
               <div>
@@ -580,7 +560,7 @@ function OrganizerContent({ language, t, onBack }: { language: Language; t: (typ
   const filteredGuests = useMemo(() => {
     const query = search.toLocaleLowerCase().trim();
     if (!query) return guests ?? [];
-    return (guests ?? []).filter((guest) => `${guest.name} ${guest.phone} ${guest.travellingFrom}`.toLocaleLowerCase().includes(query));
+    return (guests ?? []).filter((guest) => `${guest.name} ${guest.gotra} ${guest.phone}`.toLocaleLowerCase().includes(query));
   }, [guests, search]);
 
   const summary = useMemo(() => {
@@ -590,7 +570,6 @@ function OrganizerContent({ language, t, onBack }: { language: Language; t: (typ
       adults: rows.filter((guest) => guest.attending === "Yes").reduce((sum, guest) => sum + guest.adults, 0),
       children: rows.filter((guest) => guest.attending === "Yes").reduce((sum, guest) => sum + guest.children, 0),
       seniors: rows.filter((guest) => guest.attending === "Yes").reduce((sum, guest) => sum + guest.seniors, 0),
-      stays: rows.filter((guest) => guest.accommodationNeeded).length,
     };
   }, [guests]);
 
@@ -645,24 +624,23 @@ function OrganizerContent({ language, t, onBack }: { language: Language; t: (typ
           </form>
         ) : (
           <>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <StatBlock icon={<UsersRound aria-hidden="true" className="size-5" />} label={t.statsResponses} value={guests.length} />
               <StatBlock icon={<Heart aria-hidden="true" className="size-5" />} label={t.statsConfirmed} value={summary.confirmed} />
               <StatBlock icon={<Clock aria-hidden="true" className="size-5" />} label={t.statsPeople} value={`${summary.adults} · ${summary.children} · ${summary.seniors}`} />
-              <StatBlock icon={<MapPin aria-hidden="true" className="size-5" />} label={t.statsStays} value={summary.stays} />
             </div>
             <div className="mt-8 border-b border-border/60 pb-5 sm:mt-10">
               <label className="relative block max-w-md"><Search aria-hidden="true" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input type="search" aria-label={t.searchGuests} placeholder={t.searchGuests} value={search} onChange={(event) => setSearch(event.currentTarget.value)} className="invitation-input pl-10" /></label>
             </div>
             <h3 className="mt-6 font-serif text-2xl text-primary">{t.guestList}</h3>
             <div className="mt-4 grid gap-4 sm:hidden">
-              {filteredGuests.map((guest) => <GuestCard key={`${guest.phone}-${guest.timestamp}`} guest={guest} />)}
+              {filteredGuests.map((guest) => <GuestCard key={`${guest.phone}-${guest.timestamp}`} guest={guest} t={t} language={language} />)}
               {filteredGuests.length === 0 && <p className="py-8 text-center text-muted-foreground">{t.noGuests}</p>}
             </div>
             <div className="mt-4 hidden overflow-x-auto sm:block">
-              <table className="w-full min-w-[850px] border-collapse text-left text-sm">
-                <thead><tr className="border-b border-border/80 text-muted-foreground">{["Name", "Phone", "Attending", "Guests", "From", "Arrival", "Accommodation"].map((header) => <th key={header} scope="col" className="px-3 py-3 font-medium">{header}</th>)}</tr></thead>
-                <tbody>{filteredGuests.map((guest) => <tr key={`${guest.phone}-${guest.timestamp}`} className="border-b border-border/60 align-top"><td className="px-3 py-4 font-medium">{guest.name}</td><td className="px-3 py-4" dir="ltr">{guest.phone}</td><td className="px-3 py-4">{localizedAttending(guest.attending, language)}</td><td className="px-3 py-4">{guest.totalGuests} <span className="text-xs text-muted-foreground">({guest.adults} · {guest.children} · {guest.seniors})</span></td><td className="px-3 py-4">{guest.travellingFrom || "—"}</td><td className="px-3 py-4">{localizedArrival(guest.arrival, language)}</td><td className="px-3 py-4">{guest.accommodationNeeded ? t.yes : t.no}</td></tr>)}</tbody>
+              <table className="w-full min-w-[900px] border-collapse text-left text-sm">
+                <thead><tr className="border-b border-border/80 text-muted-foreground">{[t.adminName, t.adminGotra, t.adminPhone, t.adminRelationship, t.adminAttending, t.adminGuests, t.adminBlessing].map((header) => <th key={header} scope="col" className="px-3 py-3 font-medium">{header}</th>)}</tr></thead>
+                <tbody>{filteredGuests.map((guest) => <tr key={`${guest.phone}-${guest.timestamp}`} className="border-b border-border/60 align-top"><td className="px-3 py-4 font-medium">{guest.name}</td><td className="px-3 py-4">{guest.gotra}</td><td className="px-3 py-4" dir="ltr">{guest.phone}</td><td className="px-3 py-4">{guest.relationship}</td><td className="px-3 py-4">{localizedAttending(guest.attending, language)}</td><td className="px-3 py-4">{guest.totalGuests} <span className="text-xs text-muted-foreground">({guest.adults} · {guest.children} · {guest.seniors})</span></td><td className="px-3 py-4">{guest.message || "—"}</td></tr>)}</tbody>
               </table>
               {filteredGuests.length === 0 && <p className="py-8 text-center text-muted-foreground">{t.noGuests}</p>}
             </div>
@@ -732,16 +710,6 @@ function SelectField({ id, label, value, options, onChange }: { id: string; labe
   </div>;
 }
 
-function ChoiceButton({ text, pressed, onClick }: { text: string; pressed: boolean; onClick: () => void }) {
-  return <Button type="button" variant={pressed ? "default" : "outline"} aria-pressed={pressed} onClick={onClick} className="min-w-20 rounded-full">{text}</Button>;
-}
-
-function CheckField({ id, text, checked, onChange }: { id: string; text: string; checked: boolean; onChange: (checked: boolean) => void }) {
-  return <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm leading-6">
-    <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(value === true)} className="mt-1" />{text}
-  </label>;
-}
-
 function FieldError({ id, text }: { id?: string; text: string }) {
   return <p id={id} role="alert" className="mt-1 text-xs text-destructive">{text}</p>;
 }
@@ -752,12 +720,13 @@ function StatBlock({ icon, label, value }: { icon: React.ReactNode; label: strin
   </div>;
 }
 
-function GuestCard({ guest }: { guest: SpreadsheetGuest }) {
+function GuestCard({ guest, t, language }: { guest: SpreadsheetGuest; t: (typeof COPY)[Language]; language: Language }) {
   return <article className="border-y border-border/80 py-4" dir="auto">
-    <div className="flex items-start justify-between gap-3"><h4 className="font-medium text-foreground">{guest.name}</h4><span className="shrink-0 text-sm text-primary">{guest.attending}</span></div>
+    <div className="flex items-start justify-between gap-3"><h4 className="font-medium text-foreground">{guest.name}</h4><span className="shrink-0 text-sm text-primary">{localizedAttending(guest.attending, language)}</span></div>
+    <p className="mt-1 text-sm text-muted-foreground">{guest.gotra} · {guest.relationship}</p>
     <p className="mt-1 text-sm text-muted-foreground" dir="ltr">{guest.phone}</p>
-    <p className="mt-2 text-sm text-muted-foreground">{guest.totalGuests} guests · {guest.adults} adults · {guest.children} children · {guest.seniors} seniors</p>
-    <p className="mt-1 text-sm text-muted-foreground">{guest.travellingFrom || guest.arrival}{guest.accommodationNeeded ? " · Accommodation" : ""}</p>
+    <p className="mt-2 text-sm text-muted-foreground">{t.adminGuests}: {guest.totalGuests} ({guest.adults} · {guest.children} · {guest.seniors})</p>
+    {guest.message && <p className="mt-2 text-sm text-accent">{t.adminBlessing}: {guest.message}</p>}
   </article>;
 }
 
@@ -804,24 +773,18 @@ function localizedAttending(status: string, language: Language) {
   if (language !== "kn") return status;
   if (status === "Yes") return "ಹೌದು";
   if (status === "No") return "ಇಲ್ಲ";
-  if (status === "Maybe") return "ಬಹುಶಃ";
   return status;
-}
-
-function localizedArrival(arrival: string, language: Language) {
-  if (language !== "kn") return arrival;
-  if (arrival === "Morning ceremony") return "ಬೆಳಗಿನ ಸಮಾರಂಭ";
-  if (arrival === "Only lunch") return "ಮಧ್ಯಾಹ್ನದ ಊಟ ಮಾತ್ರ";
-  return arrival;
 }
 
 function getFieldError(message: string, t: (typeof COPY)[Language]) {
   switch (message) {
     case "nameRequired":
     case "nameTooLong":
-    case "noteTooLong":
+    case "gotraRequired":
+      return message === "gotraRequired" ? t.gotraRequired : t.required;
+    case "gotraTooLong":
+      return t.gotraTooLong;
     case "messageTooLong":
-    case "placeTooLong":
       return t.required;
     case "phoneInvalid":
       return t.invalidPhone;
@@ -829,8 +792,6 @@ function getFieldError(message: string, t: (typeof COPY)[Language]) {
       return t.invalidCount;
     case "guestRequired":
       return t.guestsRequired;
-    case "placeRequired":
-      return t.travelRequired;
     default:
       return t.required;
   }

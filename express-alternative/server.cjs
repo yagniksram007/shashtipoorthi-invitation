@@ -14,7 +14,7 @@ const MAX_ROWS = 50000;
 let fileQueue = Promise.resolve();
 if (!adminPassword) throw new Error('Set RSVP_ADMIN_PASSWORD before starting the organizer server.');
 
-const headers = ['Timestamp', 'Name', 'Phone', 'Relationship', 'Attending', 'Adults', 'Children', 'Seniors', 'Total Guests', 'Dietary Note', 'Travelling From', 'Accommodation Needed', 'Arrival', 'Message'];
+const headers = ['Timestamp', 'Name', 'Gotra', 'Phone', 'Relationship', 'Attending', 'Adults', 'Children', 'Seniors', 'Total Guests', 'Blessing Message'];
 app.use(express.json({ limit: MAX_JSON_BYTES }));
 
 function safeEqual(candidate, expected) {
@@ -35,30 +35,24 @@ function validate(input) {
     return input[key].trim();
   };
   const name = text('name', 100);
+  const gotra = text('gotra', 100);
   const phone = text('phone', 24);
   const relationship = text('relationship', 30);
   const attending = text('attending', 8);
-  if (name.length < 2 || phone.length < 7 || !/^\+?[\d\s().-]+$/.test(phone)) throw new Error('Check your name and phone number.');
+  if (name.length < 2 || gotra.length < 2 || phone.length < 7 || !/^\+?[\d\s().-]+$/.test(phone)) throw new Error('Check your name, Gotra, and phone number.');
   if (!['Family / Relative', 'Friend', 'Neighbour', 'Colleague'].includes(relationship)) throw new Error('Select a relationship.');
   if (!['Yes', 'No'].includes(attending)) throw new Error('Select an attendance response.');
   const counts = ['adults', 'children', 'seniors'].map(key => {
     if (!Number.isSafeInteger(input[key]) || input[key] < 0 || input[key] > 40) throw new Error('Guest counts must be from 0 to 40.');
     return input[key];
   });
-  const outside = input.outsideUdupi === true;
-  const travellingFrom = outside ? text('travellingFrom', 100) : '';
-  if (outside && travellingFrom.length < 2) throw new Error('Add the place you are travelling from.');
   const activeCounts = attending === 'No' ? [0, 0, 0] : counts;
   if (attending !== 'No' && activeCounts.every(count => count === 0)) throw new Error('Add at least one guest.');
-  const arrival = attending === 'No' ? 'Not attending' : text('arrival', 30);
-  if (attending !== 'No' && !['Morning ceremony', 'Only lunch'].includes(arrival)) throw new Error('Select an arrival time.');
   return {
-    timestamp: new Date().toISOString(), name, phone, relationship, attending,
+    timestamp: new Date().toISOString(), name, gotra, phone, relationship, attending,
     adults: activeCounts[0], children: activeCounts[1], seniors: activeCounts[2],
     totalGuests: activeCounts.reduce((sum, count) => sum + count, 0),
-    dietaryNote: text('dietaryNote', 300), travellingFrom,
-    accommodationNeeded: outside && input.accommodationNeeded === true,
-    arrival, message: text('message', 1000),
+    message: text('message', 1000),
   };
 }
 
@@ -80,18 +74,42 @@ async function loadWorkbook() {
     await workbook.xlsx.writeFile(filePath);
   }
   const worksheet = workbook.getWorksheet('RSVPs') || workbook.worksheets[0];
+  migrateWorksheet(worksheet);
   return { workbook, worksheet };
+}
+
+function migrateWorksheet(worksheet) {
+  const oldHeaders = worksheet.getRow(1).values.slice(1).map(value => String(value || ''));
+  if (oldHeaders.length === headers.length && headers.every((header, index) => oldHeaders[index] === header)) return;
+  const column = header => oldHeaders.indexOf(header);
+  const value = (row, header, fallback) => {
+    const index = column(header);
+    if (index >= 0) return row.getCell(index + 1).value;
+    const fallbackIndex = fallback ? column(fallback) : -1;
+    return fallbackIndex >= 0 ? row.getCell(fallbackIndex + 1).value : '';
+  };
+  const migrated = [];
+  for (let index = 2; index <= worksheet.rowCount; index++) {
+    const row = worksheet.getRow(index);
+    if (!value(row, 'Name')) continue;
+    migrated.push([
+      value(row, 'Timestamp'), value(row, 'Name'), value(row, 'Gotra'), value(row, 'Phone'),
+      value(row, 'Relationship'), value(row, 'Attending'), value(row, 'Adults'),
+      value(row, 'Children'), value(row, 'Seniors'), value(row, 'Total Guests'),
+      value(row, 'Blessing Message', 'Message'),
+    ]);
+  }
+  worksheet.spliceRows(1, worksheet.rowCount, headers, ...migrated);
+  worksheet.getRow(1).font = { bold: true };
 }
 function rowToGuest(row) {
   return {
     timestamp: row.getCell(1).value instanceof Date ? row.getCell(1).value.toISOString() : String(row.getCell(1).value || ''),
-    name: String(row.getCell(2).value || ''), phone: String(row.getCell(3).value || ''),
-    relationship: String(row.getCell(4).value || ''), attending: String(row.getCell(5).value || ''),
-    adults: Number(row.getCell(6).value) || 0, children: Number(row.getCell(7).value) || 0,
-    seniors: Number(row.getCell(8).value) || 0, totalGuests: Number(row.getCell(9).value) || 0,
-    dietaryNote: String(row.getCell(10).value || ''), travellingFrom: String(row.getCell(11).value || ''),
-    accommodationNeeded: row.getCell(12).value === true, arrival: String(row.getCell(13).value || ''),
-    message: String(row.getCell(14).value || ''),
+    name: String(row.getCell(2).value || ''), gotra: String(row.getCell(3).value || ''),
+    phone: String(row.getCell(4).value || ''), relationship: String(row.getCell(5).value || ''),
+    attending: String(row.getCell(6).value || ''), adults: Number(row.getCell(7).value) || 0,
+    children: Number(row.getCell(8).value) || 0, seniors: Number(row.getCell(9).value) || 0,
+    totalGuests: Number(row.getCell(10).value) || 0, message: String(row.getCell(11).value || ''),
   };
 }
 
@@ -104,9 +122,9 @@ app.post('/api/rsvp', async (req, res) => {
       const key = normalizePhone(guest.phone);
       let existing;
       for (let index = 2; index <= worksheet.rowCount; index++) {
-        if (normalizePhone(String(worksheet.getRow(index).getCell(3).value || '')) === key) existing = worksheet.getRow(index);
+        if (normalizePhone(String(worksheet.getRow(index).getCell(4).value || '')) === key) existing = worksheet.getRow(index);
       }
-      const rowValues = [existing?.getCell(1).value || guest.timestamp, guest.name, "'" + guest.phone, guest.relationship, guest.attending, guest.adults, guest.children, guest.seniors, guest.totalGuests, guest.dietaryNote, guest.travellingFrom, guest.accommodationNeeded ? 'Yes' : 'No', guest.arrival, guest.message];
+      const rowValues = [existing?.getCell(1).value || guest.timestamp, guest.name, guest.gotra, "'" + guest.phone, guest.relationship, guest.attending, guest.adults, guest.children, guest.seniors, guest.totalGuests, guest.message];
       const target = existing || worksheet.addRow([]);
       target.values = rowValues;
       await workbook.xlsx.writeFile(filePath);

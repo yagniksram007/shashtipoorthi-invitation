@@ -5,6 +5,7 @@ const guestCount = z.coerce.number().int().min(0, "countInvalid").max(40, "count
 export const responseSchema = z
   .object({
     name: z.string().trim().min(2, "nameRequired").max(100, "nameTooLong"),
+    gotra: z.string().trim().min(2, "gotraRequired").max(100, "gotraTooLong"),
     phone: z
       .string()
       .trim()
@@ -16,11 +17,6 @@ export const responseSchema = z
     adults: guestCount,
     children: guestCount,
     seniors: guestCount,
-    dietaryNote: z.string().trim().max(300, "noteTooLong"),
-    outsideUdupi: z.boolean(),
-    travellingFrom: z.string().trim().max(100, "placeTooLong"),
-    accommodationNeeded: z.boolean(),
-    arrival: z.enum(["Morning ceremony", "Only lunch", "Not attending"]),
     message: z.string().trim().max(1000, "messageTooLong"),
   })
   .superRefine((response, context) => {
@@ -29,13 +25,6 @@ export const responseSchema = z
         code: z.ZodIssueCode.custom,
         path: ["adults"],
         message: "guestRequired",
-      });
-    }
-    if (response.outsideUdupi && response.travellingFrom.length < 2) {
-      context.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["travellingFrom"],
-        message: "placeRequired",
       });
     }
   });
@@ -51,9 +40,10 @@ export function normalizePhone(phone: string) {
 }
 
 export function toSpreadsheetRow(guest: RsvpInput) {
-  const isAttending = guest.attending !== "No";
+  const isAttending = guest.attending === "Yes";
   return {
     name: guest.name.trim(),
+    gotra: guest.gotra.trim(),
     phone: guest.phone.trim(),
     relationship: guest.relationship,
     attending: guest.attending,
@@ -61,10 +51,6 @@ export function toSpreadsheetRow(guest: RsvpInput) {
     children: isAttending ? guest.children : 0,
     seniors: isAttending ? guest.seniors : 0,
     totalGuests: isAttending ? calculateTotalGuests(guest) : 0,
-    dietaryNote: guest.dietaryNote.trim(),
-    travellingFrom: guest.outsideUdupi ? guest.travellingFrom.trim() : "",
-    accommodationNeeded: guest.outsideUdupi && guest.accommodationNeeded,
-    arrival: guest.attending === "No" ? "Not attending" : guest.arrival,
     message: guest.message.trim(),
   };
 }

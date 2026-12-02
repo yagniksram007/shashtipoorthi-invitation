@@ -4,9 +4,8 @@
  * The SPREADSHEET_ID and ADMIN_PASSWORD values are supplied in Script Properties.
  */
 const HEADERS = [
-  'Timestamp', 'Name', 'Phone', 'Relationship', 'Attending', 'Adults', 'Children',
-  'Seniors', 'Total Guests', 'Dietary Note', 'Travelling From',
-  'Accommodation Needed', 'Arrival', 'Message',
+  'Timestamp', 'Name', 'Gotra', 'Phone', 'Relationship', 'Attending', 'Adults',
+  'Children', 'Seniors', 'Total Guests', 'Blessing Message',
 ];
 const SHEET_NAME = 'RSVPs';
 const MAX_BODY_LENGTH = 6000;
@@ -26,11 +25,37 @@ function getSheet_() {
   const spreadsheet = SpreadsheetApp.openById(getSecret_('SPREADSHEET_ID'));
   let sheet = spreadsheet.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = spreadsheet.insertSheet(SHEET_NAME);
-  const firstRow = sheet.getRange(1, 1, 1, HEADERS.length).getDisplayValues()[0];
-  if (firstRow.every(function (value) { return !value; })) {
+  if (sheet.getLastRow() === 0 || sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getDisplayValues()[0].every(function (value) { return !value; })) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     sheet.setFrozenRows(1);
+    return sheet;
   }
+
+  const oldHeaders = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
+  if (HEADERS.every(function (header, index) { return oldHeaders[index] === header; }) && oldHeaders.length === HEADERS.length) return sheet;
+
+  const oldRows = sheet.getLastRow() > 1
+    ? sheet.getRange(2, 1, sheet.getLastRow() - 1, oldHeaders.length).getValues()
+    : [];
+  const oldIndex = function (header) { return oldHeaders.indexOf(header); };
+  const oldValue = function (row, header, fallback) {
+    const index = oldIndex(header);
+    if (index >= 0) return row[index];
+    const fallbackIndex = fallback ? oldIndex(fallback) : -1;
+    return fallbackIndex >= 0 ? row[fallbackIndex] : '';
+  };
+  const migratedRows = oldRows.filter(function (row) { return oldValue(row, 'Name'); }).map(function (row) {
+    return [
+      oldValue(row, 'Timestamp'), oldValue(row, 'Name'), oldValue(row, 'Gotra'), oldValue(row, 'Phone'),
+      oldValue(row, 'Relationship'), oldValue(row, 'Attending'), oldValue(row, 'Adults'),
+      oldValue(row, 'Children'), oldValue(row, 'Seniors'), oldValue(row, 'Total Guests'),
+      oldValue(row, 'Blessing Message', 'Message'),
+    ];
+  });
+  sheet.clearContents();
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  if (migratedRows.length) sheet.getRange(2, 1, migratedRows.length, HEADERS.length).setValues(migratedRows);
+  sheet.setFrozenRows(1);
   return sheet;
 }
 
@@ -42,10 +67,11 @@ function validateRsvp_(data) {
     return value.trim();
   };
   const name = text('name', 100);
+  const gotra = text('gotra', 100);
   const phone = text('phone', 24);
   const relationship = text('relationship', 30);
   const attending = text('attending', 8);
-  if (name.length < 2 || phone.length < 7 || !/^\+?[\d\s().-]+$/.test(phone)) throw new Error('Check your name and phone number.');
+  if (name.length < 2 || gotra.length < 2 || phone.length < 7 || !/^\+?[\d\s().-]+$/.test(phone)) throw new Error('Check your name, Gotra, and phone number.');
   if (!['Family / Relative', 'Friend', 'Neighbour', 'Colleague'].includes(relationship)) throw new Error('Invalid relationship.');
   if (!['Yes', 'No'].includes(attending)) throw new Error('Invalid attendance response.');
   const counts = ['adults', 'children', 'seniors'].map(function (key) {
@@ -53,20 +79,12 @@ function validateRsvp_(data) {
     if (!Number.isInteger(value) || value < 0 || value > 40) throw new Error('Invalid guest count.');
     return value;
   });
-  const outside = data.outsideUdupi === true;
-  const travelingFrom = outside ? text('travellingFrom', 100) : '';
-  if (outside && travelingFrom.length < 2) throw new Error('Add the place you are travelling from.');
   const message = text('message', 1000);
-  const dietaryNote = text('dietaryNote', 300);
-  const accommodationNeeded = outside && data.accommodationNeeded === true;
-  const arrival = attending === 'No' ? 'Not attending' : text('arrival', 30);
-  if (attending !== 'No' && !['Morning ceremony', 'Only lunch'].includes(arrival)) throw new Error('Select when you plan to arrive.');
   const activeCounts = attending === 'No' ? [0, 0, 0] : counts;
   if (attending !== 'No' && activeCounts.every(function (count) { return count === 0; })) throw new Error('Add at least one adult, child, or senior guest.');
   return [
-    new Date(), name, phone, relationship, attending, activeCounts[0], activeCounts[1], activeCounts[2],
-    activeCounts[0] + activeCounts[1] + activeCounts[2], dietaryNote, travelingFrom,
-    accommodationNeeded ? 'Yes' : 'No', arrival, message,
+    new Date(), name, gotra, phone, relationship, attending, activeCounts[0], activeCounts[1], activeCounts[2],
+    activeCounts[0] + activeCounts[1] + activeCounts[2], message,
   ];
 }
 
@@ -81,11 +99,10 @@ function listGuests_(sheet) {
   return values.slice(1).filter(function (row) { return row[1]; }).map(function (row) {
     const timestamp = row[0] instanceof Date ? row[0].toISOString() : String(row[0] || '');
     return {
-      timestamp: timestamp, name: String(row[1]), phone: String(row[2]).replace(/^'/, ''),
-      relationship: String(row[3]), attending: String(row[4]), adults: Number(row[5]) || 0,
-      children: Number(row[6]) || 0, seniors: Number(row[7]) || 0, totalGuests: Number(row[8]) || 0,
-      dietaryNote: String(row[9] || ''), travellingFrom: String(row[10] || ''),
-      accommodationNeeded: row[11] === true || row[11] === 'Yes', arrival: String(row[12] || ''), message: String(row[13] || ''),
+      timestamp: timestamp, name: String(row[1]), gotra: String(row[2] || ''), phone: String(row[3]).replace(/^'/, ''),
+      relationship: String(row[4]), attending: String(row[5]), adults: Number(row[6]) || 0,
+      children: Number(row[7]) || 0, seniors: Number(row[8]) || 0, totalGuests: Number(row[9]) || 0,
+      message: String(row[10] || ''),
     };
   });
 }
@@ -100,12 +117,12 @@ function doPost(event) {
     if (payload.action === 'submit') {
       const row = validateRsvp_(payload.guest);
       const sheet = getSheet_();
-      const phoneKey = row[2].replace(/\D/g, '');
+      const phoneKey = row[3].replace(/\D/g, '');
       lock.waitLock(10000);
       const lastRow = sheet.getLastRow();
       let existingRow = 0;
       if (lastRow > 1) {
-        const phones = sheet.getRange(2, 3, lastRow - 1, 1).getDisplayValues();
+        const phones = sheet.getRange(2, 4, lastRow - 1, 1).getDisplayValues();
         for (let index = phones.length - 1; index >= 0; index--) {
           if (phones[index][0].replace(/\D/g, '') === phoneKey) {
             existingRow = index + 2;
@@ -113,7 +130,7 @@ function doPost(event) {
           }
         }
       }
-      row[2] = "'" + row[2];
+      row[3] = "'" + row[3];
       if (existingRow) {
         row[0] = sheet.getRange(existingRow, 1).getValue() || row[0];
         sheet.getRange(existingRow, 1, 1, HEADERS.length).setValues([row]);

@@ -64,6 +64,7 @@ const organizerCredentials = z.object({ password: z.string().trim().min(1).max(1
 export type SpreadsheetGuest = {
   timestamp: string;
   name: string;
+  gotra: string;
   phone: string;
   relationship: RsvpInput["relationship"];
   attending: RsvpInput["attending"];
@@ -71,10 +72,6 @@ export type SpreadsheetGuest = {
   children: number;
   seniors: number;
   totalGuests: number;
-  dietaryNote: string;
-  travellingFrom: string;
-  accommodationNeeded: boolean;
-  arrival: string;
   message: string;
 };
 
@@ -85,11 +82,10 @@ export const readOrganizerGuests = createServerFn({ method: "POST" })
     const result = await requestScript(url, JSON.stringify({ action: "list", password: data.password }));
     const guests = z.array(
       z.object({
-        timestamp: z.string(), name: z.string(), phone: z.string(),
+        timestamp: z.string(), name: z.string(), gotra: z.string(), phone: z.string(),
         relationship: z.string(), attending: z.string(), adults: z.coerce.number(),
         children: z.coerce.number(), seniors: z.coerce.number(), totalGuests: z.coerce.number(),
-        dietaryNote: z.string(), travellingFrom: z.string(), accommodationNeeded: z.coerce.boolean(),
-        arrival: z.string(), message: z.string(),
+        message: z.string(),
       }),
     ).parse(result["guests"]);
     return guests.map((guest) => ({

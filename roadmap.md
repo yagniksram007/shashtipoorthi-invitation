@@ -7,4 +7,5 @@
 - [x] Apply the latest devotional, family RSVP, attendance, and travel wording changes.
 - [x] Update the invitation text to the supplied “Shashthi Purthi Sambhrama” wording and full venue address.
 - [x] Add the four ceremony program times and the gratitude/blessing message for Cheeni.
+- [ ] Simplify the RSVP form to name, Gotra, phone, relationship, attendance, guest counts, and blessing message; keep sheet and organizer views aligned.
 - [ ] Connect the organizer's Google Sheet and deployed web-app URL after receiving the Sheet ID, admin password, and deployment URL.
