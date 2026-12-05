@@ -2,21 +2,15 @@ import { useServerFn } from "@tanstack/react-start";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDown,
-  ArrowLeft,
   CalendarPlus,
   Check,
-  Clock,
-  Download,
   ExternalLink,
   Heart,
-  KeyRound,
   Leaf,
   LoaderCircle,
   MapPin,
   MessageCircle,
-  Search,
   Share2,
-  UsersRound,
 } from "lucide-react";
 import { useEffect, useId, useMemo, useState } from "react";
 
@@ -34,9 +28,7 @@ import {
 } from "@/lib/rsvp";
 import {
   downloadOrganizerWorkbook,
-  readOrganizerGuests,
   submitRsvp,
-  type SpreadsheetGuest,
 } from "@/lib/rsvp.functions";
 
 type Language = "en" | "kn";
