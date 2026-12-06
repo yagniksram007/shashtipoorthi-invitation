@@ -1,11 +1,7 @@
 # Task roadmap
 
-- [x] Build the bilingual Shashtipoorthi invitation and RSVP flow.
-- [x] Build the spreadsheet-backed RSVP service, protected organizer dashboard, and Excel export.
-- [x] Include deployment instructions and requested Express/ExcelJS alternative.
-- [x] Run focused tests, verify the preview, and verify remaining tasks before completion.
-- [x] Apply the latest devotional, family RSVP, attendance, and travel wording changes.
-- [x] Update the invitation text to the supplied “Shashthi Purthi Sambhrama” wording and full venue address.
-- [x] Add the four ceremony program times and the gratitude/blessing message for Cheeni.
-- [ ] Simplify the RSVP form to name, Gotra, phone, relationship, attendance, guest counts, and blessing message; keep sheet and organizer views aligned.
-- [ ] Connect the organizer's Google Sheet and deployed web-app URL after receiving the Sheet ID, admin password, and deployment URL.
+- [x] Build the bilingual Shashtipoorthi invitation with the supplied celebration details and RSVP flow.
+- [x] Keep the RSVP form to the requested family, guest-count, and blessing fields with Yes/No attendance.
+- [x] Connect submissions to the user's Google Sheet, with phone-number-based updates instead of duplicate family responses.
+- [x] Remove the organiser link, page, and guest-list dashboard from the invitation.
+- [x] Verify RSVP rules, sheet column mapping, routing, and the invitation preview.
