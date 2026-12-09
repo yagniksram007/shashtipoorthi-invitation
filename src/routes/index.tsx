@@ -37,7 +37,6 @@ const COPY = {
     badge: "A family gathering to cherish",
     invocation: "Shri Lakshmi Venkateshwara Prasanna",
     title: "Shashthi Purthi\nSambhrama",
-    guestOfHonour: "A family celebration honouring",
     date: "Sunday · 24 January 2027",
     location: "Sri Subrahmanya Matha, Basavanagudi",
     days: "Days",
@@ -45,24 +44,22 @@ const COPY = {
     minutes: "Minutes",
     seconds: "Seconds",
     countLabel: "A new chapter begins in",
-    inviteLabel: "With love & blessings",
     invitationGrace: "With the grace of Shri Hari Vayu Guru",
-    invitationHeading: "With grateful hearts, we invite you to join the celebrations.",
+    invitationHeading: "Cordially invite you for",
     invitationEvent: "Shashthi Purthi Sambhrama",
-    invitationMessage: "of our youngest brother, S Srinivas, along with Veena Srinivas",
+    invitationMessage: "of our youngest brother, Srinivas, with Veena Srinivas",
     invitationBlessing: "Please grace this traditional ceremony and bless “Cheeni” with a long, healthy, happy life.",
     invitationDate: "Sunday · 24 January 2027",
     invitationLocation: "Sri Subrahmanya Matha · Basavanagudi, Bengaluru",
     couple: "S Sunanda Murthy · Lakshmi Murthy · Venkata Krishna",
     programme: "Program",
-    programmeNote: "We look forward to celebrating together",
-    place: "A place close to our hearts",
+    familyInvitation: "Your presence will make our joy complete",
+    familyNames: "Bhagyalakshmi Venatakrishna, Rashmi Murthy, Chinmaya S Ram and Yagnik S Ram",
     venueName: "Sri Subrahmanya Matha",
     address: "Mallikarjuna Temple Street · Near APS College · Basavanagudi, Bengaluru",
     directions: "Get directions",
-    rsvpPrompt: "Please let us know",
     rsvpTitle: "Please let us know your auspicious presence",
-    rsvpDescription: "Kindly share these details; one response from each family is appreciated.",
+    rsvpDescription: "Kindly share these details, one response from each family is appreciated.",
     name: "Name",
     namePlaceholder: "Your name",
     gotra: "Gotra",
@@ -83,7 +80,7 @@ const COPY = {
     children: "Children",
     seniors: "Senior citizens",
     total: "Total guests",
-    message: "A blessing message for S Srinivas (optional)",
+    message: "A blessing message for Cheeni",
     messagePlaceholder: "Write a few heartfelt words…",
     submit: "Send my RSVP",
     saving: "Saving your RSVP…",
@@ -98,7 +95,7 @@ const COPY = {
     invalidCount: "Please enter a whole number from 0 to 40.",
     guestsRequired: "Please add at least one guest.",
     back: "Back to the invitation",
-    familyFooter: "With best compliments from S Srinivas, Veena Srinivas and family.",
+    familyFooter: "With best compliments from Rashmi Murthy, Chinmaya S Ram and Yagnik S Ram",
     calendar: "Add to calendar",
     share: "Share on WhatsApp",
     shareInvite: "Shashthi Purthi Sambhrama of S Srinivas · Sunday, 24 January 2027 · Sri Subrahmanya Matha, Basavanagudi, Bangalore",
@@ -127,6 +124,8 @@ const COPY = {
     invitationLocation: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
     couple: "ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ · ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ · ವೆಂಕಟ ಕೃಷ್ಣ",
     programme: "ಸಮಾರಂಭದ ಕಾರ್ಯಕ್ರಮ",
+    familyInvitation: "ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮ್ಮ ಸಂತೋಷವನ್ನು ಪೂರ್ಣಗೊಳಿಸುತ್ತದೆ",
+    familyNames:"ಭಾಗ್ಯಲಕ್ಷ್ಮಿ ವೇನಾತಕೃಷ್ಣ, ರಶ್ಮಿ ಮೂರ್ತಿ, ಚಿನ್ಮಯ ಎಸ್ ರಾಮ್ ಮತ್ತು ಯಾಗ್ನಿಕ್ ಎಸ್ ರಾಮ್",
     programmeNote: "ಒಟ್ಟಾಗಿ ಸಂಭ್ರಮಿಸಲು ಎದುರುನೋಡುತ್ತಿದ್ದೇವೆ",
     place: "ನಮ್ಮ ಮನದ ಹತ್ತಿರದ ಸ್ಥಳ",
     venueName: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ",
@@ -389,6 +388,8 @@ function InvitationContent({
         </div>
       </section>
 
+      
+      
       <section aria-labelledby="schedule-heading" className="border-b border-border/60 bg-secondary/15 px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-sm text-accent">{t.programmeNote}</p>
@@ -396,8 +397,22 @@ function InvitationContent({
           <div className="mt-9 grid gap-5 text-left sm:grid-cols-2">
             {eventProgram.map((item) => <ScheduleEntry key={item.time} time={item.time} meridiem={item.meridiem} title={item.title[language]} />)}
           </div>
+
+          <div className="ceremonial-rule mt-12 text-secondary">
+            <Heart aria-hidden="true" className="size-4" />
+          </div>
+
+          <h3 className="mt-5 font-serif text-2xl leading-relaxed text-primary sm:text-3xl">
+            {t.familyInvitation}
+          </h3>
+
+          <p className="mx-auto mt-4 max-w-3xl font-serif text-lg leading-relaxed text-foreground sm:text-xl">
+            {t.familyNames}
+          </p>
         </div>
       </section>
+
+
 
       <section aria-labelledby="venue-heading" className="border-b border-border/60 px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-5xl">
