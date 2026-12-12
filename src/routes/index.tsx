@@ -34,9 +34,10 @@ type FieldKey = keyof RsvpInput;
 
 const COPY = {
   en: {
-    badge: "A family gathering to cherish",
+    badge: "Welcome to our family celebration",
     invocation: "Shri Lakshmi Venkateshwara Prasanna",
     title: "Shashthi Purthi\nSambhrama",
+    personName: "S Srinivas",
     date: "Sunday · 24 January 2027",
     location: "Sri Subrahmanya Matha, Basavanagudi",
     days: "Days",
@@ -54,7 +55,7 @@ const COPY = {
     couple: "S Sunanda Murthy · Lakshmi Murthy · Venkata Krishna",
     programme: "Program",
     familyInvitation: "Your presence will make our joy complete",
-    familyNames: "Bhagyalakshmi Venatakrishna, Rashmi Murthy, Chinmaya S Ram and Yagnik S Ram",
+    familyNames: "Best wishes from Bhagyalakshmi Venatakrishna, Rashmi Murthy, Chinmaya S Ram and Yagnik S Ram",
     venueName: "Sri Subrahmanya Matha",
     address: "Mallikarjuna Temple Street · Near APS College · Basavanagudi, Bengaluru",
     directions: "Get directions",
@@ -103,10 +104,10 @@ const COPY = {
     reserved: "Sunday, 24 January 2027 · Basavanagudi, Bangalore",
   },
   kn: {
-    badge: "ಕುಟುಂಬದ ಪ್ರೀತಿಯ ಸಮ್ಮಿಲನ",
+    badge: "ನಮ್ಮ ಕುಟುಂಬದ ಸಂಭ್ರಮಾಚರಣೆಗೆ ಸ್ವಾಗತ",
     invocation: "ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಪ್ರಸನ್ನ",
     title: "ಷಷ್ಟಿ ಪೂರ್ತಿ\nಸಂಭ್ರಮ",
-    guestOfHonour: "ಕುಟುಂಬದ ಸಂಭ್ರಮದ ಗೌರವಾನ್ವಿತರು",
+    personName: "ಎಸ್. ಶ್ರೀನಿವಾಸ್",
     date: "ಭಾನುವಾರ · 24 ಜನವರಿ 2027",
     location: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ, ಬಸವನಗುಡಿ",
     days: "ದಿನಗಳು",
@@ -114,7 +115,6 @@ const COPY = {
     minutes: "ನಿಮಿಷಗಳು",
     seconds: "ಸೆಕೆಂಡುಗಳು",
     countLabel: "ಹೊಸ ಅಧ್ಯಾಯಕ್ಕೆ ಕ್ಷಣಗಣನೆ",
-    inviteLabel: "ಪ್ರೀತಿ ಮತ್ತು ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
     invitationGrace: "ಶ್ರೀ ಹರಿವಾಯು ಗುರುವಿನ ಅನುಗ್ರಹದೊಂದಿಗೆ",
     invitationHeading: "ಕೃತಜ್ಞ ಹೃದಯಗಳಿಂದ, ನಮ್ಮ ಸಂಭ್ರಮದಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಲು ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
     invitationEvent: "ಷಷ್ಟಿ ಪೂರ್ತಿ ಸಂಭ್ರಮ",
@@ -125,7 +125,7 @@ const COPY = {
     couple: "ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ · ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ · ವೆಂಕಟ ಕೃಷ್ಣ",
     programme: "ಸಮಾರಂಭದ ಕಾರ್ಯಕ್ರಮ",
     familyInvitation: "ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮ್ಮ ಸಂತೋಷವನ್ನು ಪೂರ್ಣಗೊಳಿಸುತ್ತದೆ",
-    familyNames:"ಭಾಗ್ಯಲಕ್ಷ್ಮಿ ವೇನಾತಕೃಷ್ಣ, ರಶ್ಮಿ ಮೂರ್ತಿ, ಚಿನ್ಮಯ ಎಸ್ ರಾಮ್ ಮತ್ತು ಯಾಗ್ನಿಕ್ ಎಸ್ ರಾಮ್",
+    familyNames:"ಭಾಗ್ಯಲಕ್ಷ್ಮಿ ವೇನಾತಕೃಷ್ಣ, ರಶ್ಮಿ ಮೂರ್ತಿ, ಚಿನ್ಮಯ ಎಸ್ ರಾಮ್ ಮತ್ತು ಯಾಗ್ನಿಕ್ ಎಸ್ ರಾಮ್ ಅವರಿಂದ ಶುಭಾಶಯಗಳು",
     programmeNote: "ಒಟ್ಟಾಗಿ ಸಂಭ್ರಮಿಸಲು ಎದುರುನೋಡುತ್ತಿದ್ದೇವೆ",
     place: "ನಮ್ಮ ಮನದ ಹತ್ತಿರದ ಸ್ಥಳ",
     venueName: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ",
@@ -292,7 +292,7 @@ function InvitationPage() {
             <p className="mt-2 text-sm text-muted-foreground">{t.guestOfHonour}</p>
             <h1 className="mt-1 font-serif text-4xl leading-[1.1] font-semibold whitespace-pre-line text-primary sm:text-6xl sm:leading-[1.06] md:text-7xl">{t.title}</h1>
             <div className="ceremonial-rule my-6 text-secondary sm:my-7"><span aria-hidden="true" className="text-xl">✦</span></div>
-            <p className="font-serif text-3xl leading-tight text-foreground sm:text-5xl">S Srinivas</p>
+            <p className="font-serif text-3xl leading-tight text-foreground sm:text-5xl">{t.personName}</p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground sm:text-base">
               <span className="inline-flex items-center gap-2"><CalendarPlus aria-hidden="true" className="size-4 text-primary" />{t.date}</span>
               <span className="hidden text-secondary sm:inline" aria-hidden="true">·</span>
