@@ -10,53 +10,47 @@ export const submitRsvp = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => responseSchema.parse(input))
   .handler(async ({ data }) => {
     const webAppUrl = process.env["GOOGLE_SHEETS_WEB_APP_URL"];
-    const secret = process.env["RSVP_SECRET"];
 
-    if (!webAppUrl || !secret) {
-      throw new Error("RSVP connection is not configured.");
+    if (!webAppUrl) {
+      throw new Error("Google Sheets connection is not configured.");
     }
 
     const guest = toSpreadsheetRow(data);
 
-    const values = [
-      new Date().toISOString(),
-      guest.name,
-      guest.gotra,
-      guest.phone,
-      guest.relationship,
-      guest.attending,
-      guest.adults,
-      guest.children,
-      guest.seniors,
-      guest.totalGuests,
-      guest.message,
-    ];
+    const payload = {
+      action: "submit",
+      guest,
+    };
 
     const response = await fetch(webAppUrl, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
       },
-      body: JSON.stringify({
-        secret,
-        values,
-      }),
+      body: new URLSearchParams({
+        payload: JSON.stringify(payload),
+      }).toString(),
       redirect: "follow",
     });
 
     if (!response.ok) {
+      console.error("Google Sheets HTTP error:", response.status);
       throw new Error("Unable to save your RSVP. Please try again.");
     }
 
     const result = await response.json() as {
-      success: boolean;
+      ok: boolean;
+      updated?: boolean;
       error?: string;
     };
 
-    if (!result.success) {
+    if (!result.ok) {
       console.error("Google Sheets error:", result.error);
-      throw new Error("Unable to save your RSVP. Please try again.");
+      throw new Error(result.error || "Unable to save your RSVP.");
     }
 
-    return { success: true };
+    return {
+      success: true,
+      updated: Boolean(result.updated),
+    };
   });
