@@ -89,7 +89,7 @@ export const eventDetails = {
 };
 
 export const eventProgram = [
-  { time: "07:30 ", meridiem: "AM Onwards", title: { en: "Puja, Markandeya Homa", kn: "ಪೂಜೆ, ಮಾರ್ಕಂಡೇಯ ಹೋಮ" } },
+  { time: "07:30 ", meridiem: "AM Onwards", title: { en: "Puja followed by Markandeya Homa", kn: "ಪೂಜಾರಂಭ, ಮಾರ್ಕಂಡೇಯ ಹೋಮ" } },
   { time: "10:00", meridiem: "AM", title: { en: "Avabhrutha Snana / Mangala Snana", kn: "ಅವಭೃತ ಸ್ನಾನ / ಮಂಗಳ ಸ್ನಾನ" } },
   { time: "11:15", meridiem: "AM", title: { en: "Mangalya Dharane", kn: "ಮಾಂಗಲ್ಯ ಧಾರಣೆ" } },
   { time: "12:30", meridiem: "PM", title: { en: "Traditional Bhojana Prasada", kn: "ಭೋಜನ ಪ್ರಸಾದ" } },

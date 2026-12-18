@@ -34,10 +34,9 @@ type FieldKey = keyof RsvpInput;
 
 const COPY = {
   en: {
-    badge: "Welcome to our family celebration",
+    //badge: "Welcome to our family celebration",
     invocation: "Shri Lakshmi Venkateshwara Prasanna",
-    title: "Shashthi Purthi\nSambhrama",
-    personName: "S Srinivas",
+    title: "Shashthipurthi\nSamarambha",
     date: "Sunday · 24 January 2027",
     location: "Sri Subrahmanya Matha, Basavanagudi",
     days: "Days",
@@ -45,14 +44,15 @@ const COPY = {
     minutes: "Minutes",
     seconds: "Seconds",
     countLabel: "A new chapter begins in",
-    invitationGrace: "With the grace of Shri Hari Vayu Guru",
+    invitationGrace: "With the grace of Sri Hari Vayu Guru",
     invitationHeading: "Cordially invite you for",
-    invitationEvent: "Shashthi Purthi Sambhrama",
-    invitationMessage: "of our youngest brother, Srinivas, with Veena Srinivas",
-    invitationBlessing: "Please grace this traditional ceremony and bless “Cheeni” with a long, healthy, happy life.",
+    invitationEvent: "Shashthipurthi Samarambha",
+    personName: "Srinivas (Cheeni) with Veena Srinivas",
+    brother: "of our youngest brother",
+    invitationBlessing: "Please grace this traditional ceremony and bless “Cheeni” for a long, healthy, happy peaceful life.",
     invitationDate: "Sunday · 24 January 2027",
     invitationLocation: "Sri Subrahmanya Matha · Basavanagudi, Bengaluru",
-    couple: "S Sunanda Murthy · Lakshmi Murthy · Venkata Krishna",
+    couple: "S.Sunanda Murthy · Lakshmi Murthy · Venkata Krishna",
     programme: "Program",
     familyInvitation: "Your presence will make our joy complete",
     familyNames: "Best wishes from Bhagyalakshmi Venatakrishna, Rashmi Murthy, Chinmaya S Ram and Yagnik S Ram",
@@ -73,6 +73,8 @@ const COPY = {
     friend: "Friend",
     neighbour: "Neighbour",
     colleague: "Colleague",
+    messageNoAttendance: "Unable to attend? Please leave a blessing message for Cheeni.",
+    messageRequired: "Please write a blessing message before submitting.",
     attending: "Please confirm your graceful presence",
     yes: "Yes",
     no: "No",
@@ -92,22 +94,22 @@ const COPY = {
     required: "Please complete this field.",
     gotraRequired: "Please enter your Gotra.",
     gotraTooLong: "Please keep your Gotra under 100 characters.",
-    invalidPhone: "Please enter a valid phone number, including your country code.",
+    invalidPhone: "Please enter a valid phone number",
     invalidCount: "Please enter a whole number from 0 to 40.",
     guestsRequired: "Please add at least one guest.",
     back: "Back to the invitation",
     familyFooter: "With best compliments from Rashmi Murthy, Chinmaya S Ram and Yagnik S Ram",
     calendar: "Add to calendar",
     share: "Share on WhatsApp",
-    shareInvite: "Shashthi Purthi Sambhrama of S Srinivas · Sunday, 24 January 2027 · Sri Subrahmanya Matha, Basavanagudi, Bangalore",
+    shareInvite: "Shashthi Purthi Samarambha of S Srinivas · Sunday, 24 January 2027 · Sri Subrahmanya Matha, Basavanagudi, Bangalore",
     readMore: "Continue to the invitation",
     reserved: "Sunday, 24 January 2027 · Basavanagudi, Bangalore",
   },
   kn: {
-    badge: "ನಮ್ಮ ಕುಟುಂಬದ ಸಂಭ್ರಮಾಚರಣೆಗೆ ಸ್ವಾಗತ",
-    invocation: "ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಪ್ರಸನ್ನ",
-    title: "ಷಷ್ಟಿ ಪೂರ್ತಿ\nಸಂಭ್ರಮ",
-    personName: "ಎಸ್. ಶ್ರೀನಿವಾಸ್",
+    //badge: "ನಮ್ಮ ಕುಟುಂಬದ ಸಂಭ್ರಮಾಚರಣೆಗೆ ಸ್ವಾಗತ",
+    invocation: "ಶ್ರೀಲಕ್ಷ್ಮೀವೆಂಕಟೇಶ್ವರ ಪ್ರಸನ್ನ",
+    title: "ಷಷ್ಠಿಪೂರ್ತಿ ಸಮಾರಂಭ", 
+    personName: "ಎಸ್. ಶ್ರೀನಿವಾಸ್ (ಚೀಣಿ) ಹಾಗೂ ಪತ್ನಿ ವೀಣಾ",
     date: "ಭಾನುವಾರ · 24 ಜನವರಿ 2027",
     location: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ, ಬಸವನಗುಡಿ",
     days: "ದಿನಗಳು",
@@ -115,25 +117,22 @@ const COPY = {
     minutes: "ನಿಮಿಷಗಳು",
     seconds: "ಸೆಕೆಂಡುಗಳು",
     countLabel: "ಹೊಸ ಅಧ್ಯಾಯಕ್ಕೆ ಕ್ಷಣಗಣನೆ",
-    invitationGrace: "ಶ್ರೀ ಹರಿವಾಯು ಗುರುವಿನ ಅನುಗ್ರಹದೊಂದಿಗೆ",
-    invitationHeading: "ಕೃತಜ್ಞ ಹೃದಯಗಳಿಂದ, ನಮ್ಮ ಸಂಭ್ರಮದಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಲು ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
-    invitationEvent: "ಷಷ್ಟಿ ಪೂರ್ತಿ ಸಂಭ್ರಮ",
-    invitationMessage: "ತಮ್ಮ ಕಿರಿಯ ಸಹೋದರರಾದ ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಹಾಗೂ ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಅವರ",
-    invitationBlessing: "ಈ ಸಾಂಪ್ರದಾಯಿಕ ಸಮಾರಂಭಕ್ಕೆ ಆಗಮಿಸಿ, “ಚೀನಿ” ಅವರಿಗೆ ದೀರ್ಘ, ಆರೋಗ್ಯಪೂರ್ಣ ಮತ್ತು ಸಂತೋಷದ ಜೀವನಕ್ಕಾಗಿ ಆಶೀರ್ವದಿಸಬೇಕಾಗಿ ವಿನಂತಿ.",
+    invitationGrace: "ಶ್ರೀಹರಿವಾಯು ಗುರುಗಳ ಅನುಗ್ರಹದೊಂದಿಗೆ",
+    invitationEvent: "ಷಷ್ಠಿಪೂರ್ತಿ ಸಮಾರಂಭ",
+    invitationMessage: "ತಮಗೆಲ್ಲರಿಗೂ ಆದರ ಪೂರ್ವಕ ಸ್ವಾಗತ",
+    brother: "ನಮ್ಮ ಮುದ್ದಿನ ಕಿರಿಯ ತಮ್ಮ",
     invitationDate: "ಭಾನುವಾರ · 24 ಜನವರಿ 2027",
     invitationLocation: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
-    couple: "ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ · ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ · ವೆಂಕಟ ಕೃಷ್ಣ",
+    couple: "ಎಸ್. ಸುನಂದಾ ಮೂರ್ತಿ · ಲಕ್ಷ್ಮೀ ಮೂರ್ತಿ · ವೆಂಕಟ ಕೃಷ್ಣ ಇವರು ಮಾಡುವ ಸವಿನಯ ವಿಜ್ಞಾಪನೆಗಳು",
     programme: "ಸಮಾರಂಭದ ಕಾರ್ಯಕ್ರಮ",
-    familyInvitation: "ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮ್ಮ ಸಂತೋಷವನ್ನು ಪೂರ್ಣಗೊಳಿಸುತ್ತದೆ",
-    familyNames:"ಭಾಗ್ಯಲಕ್ಷ್ಮಿ ವೇನಾತಕೃಷ್ಣ, ರಶ್ಮಿ ಮೂರ್ತಿ, ಚಿನ್ಮಯ ಎಸ್ ರಾಮ್ ಮತ್ತು ಯಾಗ್ನಿಕ್ ಎಸ್ ರಾಮ್ ಅವರಿಂದ ಶುಭಾಶಯಗಳು",
+    familyInvitation: "ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯನ್ನು ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ",
+    familyNames:"ಭಾಗ್ಯಲಕ್ಷ್ಮಿ ವೆಂಕಟಕೃಷ್ಣ, ರಶ್ಮಿ ಮೂರ್ತಿ, ಚಿನ್ಮಯ ಎಸ್ ರಾಮ್ ಮತ್ತು ಯಾಜ್ಞಿಕ್ ಎಸ್  ರಾಮ್ ಅವರಿಂದ ಶುಭಾಶಯಗಳು",
     programmeNote: "ಒಟ್ಟಾಗಿ ಸಂಭ್ರಮಿಸಲು ಎದುರುನೋಡುತ್ತಿದ್ದೇವೆ",
-    place: "ನಮ್ಮ ಮನದ ಹತ್ತಿರದ ಸ್ಥಳ",
     venueName: "ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ",
     address: "ಮಲ್ಲಿಕಾರ್ಜುನ ಟೆಂಪಲ್ ಸ್ಟ್ರೀಟ್ · ಎಪಿಎಸ್ ಕಾಲೇಜು ಹತ್ತಿರ · ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
-    directions: "ದಾರಿ ನೋಡಿ",
-    rsvpPrompt: "ದಯವಿಟ್ಟು ತಿಳಿಸಿ",
-    rsvpTitle: "ನಿಮ್ಮ ಮಂಗಳಕರ ಆಗಮನವನ್ನು ದಯವಿಟ್ಟು ತಿಳಿಸಿ",
-    rsvpDescription: "ದಯವಿಟ್ಟು ಈ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ; ಪ್ರತಿ ಕುಟುಂಬದಿಂದ ಒಂದೇ ಉತ್ತರವನ್ನು ಕಳುಹಿಸಿದರೆ ಸಾಕು.",
+    directions: "ಸ್ಥಳದ ನಕ್ಷೆ",
+    rsvpTitle: "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಆಗಮನದ ವಿವರವನ್ನು ನಮಗಾಗಿ ಹಂಚಿಕೊಳ್ಳಿ",
+    rsvpDescription: "ಈ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ; ",
     name: "ಹೆಸರು",
     namePlaceholder: "ನಿಮ್ಮ ಹೆಸರು",
     gotra: "ಗೋತ್ರ",
@@ -146,7 +145,9 @@ const COPY = {
     friend: "ಸ್ನೇಹಿತರು",
     neighbour: "ನೆರೆಹೊರೆಯವರು",
     colleague: "ಸಹೋದ್ಯೋಗಿಗಳು",
-    attending: "ನಿಮ್ಮ ಶುಭ ಆಗಮನವನ್ನು ಖಚಿತಪಡಿಸಿ",
+    messageNoAttendance: "ಬರಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ, ದಯವಿಟ್ಟು ಚೀನಿ ಅವರಿಗೆ ಆಶೀರ್ವಾದದ ಸಂದೇಶವನ್ನು ಬರೆಯಿರಿ.",
+    messageRequired: "ದಯವಿಟ್ಟು ಆಶೀರ್ವಾದದ ಸಂದೇಶವನ್ನು ಬರೆಯಿರಿ.",
+    attending: "ನಿಮ್ಮ ಶುಭ ಆಗಮನವನ್ನು ಖಚಿತ ಪಡಿಸಿ",
     yes: "ಹೌದು",
     no: "ಇಲ್ಲ",
     guestsHeading: "ನಿಮ್ಮೊಂದಿಗೆ ಬರುವವರು",
@@ -154,7 +155,7 @@ const COPY = {
     children: "ಮಕ್ಕಳು",
     seniors: "ಹಿರಿಯ ನಾಗರಿಕರು",
     total: "ಒಟ್ಟು ಅತಿಥಿಗಳು",
-    message: "ಶ್ರೀನಿವಾಸ್ ಅವರಿಗೆ ಆಶೀರ್ವಾದದ ಸಂದೇಶ (ಐಚ್ಛಿಕ)",
+    message: "ತಮ್ಮ ಶುಭ ಹಾರೈಕೆಯ / ಆಶೀರ್ವಾದದ ಸಂದೇಶ",
     messagePlaceholder: "ಮನದ ಮಾತನ್ನು ಬರೆಯಿರಿ…",
     submit: "ನನ್ನ ಉತ್ತರ ಕಳುಹಿಸಿ",
     saving: "ನಿಮ್ಮ ಉತ್ತರ ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
@@ -169,7 +170,7 @@ const COPY = {
     invalidCount: "ದಯವಿಟ್ಟು 0 ರಿಂದ 40 ರವರೆಗಿನ ಪೂರ್ಣ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",
     guestsRequired: "ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಬ್ಬ ಅತಿಥಿಯನ್ನು ಸೇರಿಸಿ.",
     back: "ಆಮಂತ್ರಣಕ್ಕೆ ಹಿಂತಿರುಗಿ",
-    familyFooter: "ಎಸ್. ಶ್ರೀನಿವಾಸ್, ವೀಣಾ ಶ್ರೀನಿವಾಸ್ ಮತ್ತು ಕುಟುಂಬದವರ ಶುಭಾಶಯಗಳೊಂದಿಗೆ.",
+    familyFooter: "ತಮ್ಮ ಆಗಮನದ ನಿರೀಕ್ಷೆಯೊಂದಿಗೆ ರಶ್ಮಿ ಮೂರ್ತಿ, ಚಿನ್ಮಯ ಎಸ್. ರಾಮ್ ಮತ್ತು ಯಾಜ್ಞಿಕ್ ಎಸ್. ರಾಮ್ ಅವರ ಶುಭಾಶಯಗಳೊಂದಿಗೆ.",
     calendar: "ದಿನಚರಿಗೆ ಸೇರಿಸಿ",
     share: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ",
     shareInvite: "ಎಸ್. ಶ್ರೀನಿವಾಸ್ ಅವರ ಷಷ್ಟಿ ಪೂರ್ತಿ ಸಂಭ್ರಮ · ಭಾನುವಾರ, 24 ಜನವರಿ 2027 · ಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ಮಠ, ಬಸವನಗುಡಿ, ಬೆಂಗಳೂರು",
@@ -181,9 +182,9 @@ const COPY = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Shashthi Purthi Sambhrama · S Srinivas" },
-      { name: "description", content: "Join the Shashthi Purthi Sambhrama of S Srinivas on 24 January 2027 at Sri Subrahmanya Matha, Basavanagudi, Bangalore." },
-      { property: "og:title", content: "Shashthi Purthi Sambhrama · S Srinivas" },
+      { title: "Shashthi Purthi Samarambha · S Srinivas" },
+      { name: "description", content: "Join the Shashthi Purthi Samarambha of S Srinivas on 24 January 2027 at Sri Subrahmanya Matha, Basavanagudi, Bangalore." },
+      { property: "og:title", content: "Shashthi Purthi Samarambha · S Srinivas" },
       { property: "og:description", content: "A family celebration on Sunday, 24 January 2027 at Sri Subrahmanya Matha, Basavanagudi, Bangalore." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -234,6 +235,15 @@ function InvitationPage() {
 
   async function sendRsvp(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Blessing message if said NO
+    if (values.attending == "No" && !values.message.trim()) {
+      setErrors({message: "messageRequired"});
+      setSubmitError(t.messageRequired);
+
+      document.getElementById("guest-message")?.focus();
+      return;
+    }
+
     const parsed = responseSchema.safeParse(values);
     if (!parsed.success) {
       const nextErrors: Partial<Record<FieldKey, string>> = {};
@@ -275,10 +285,7 @@ function InvitationPage() {
         <div className="absolute inset-x-5 top-4 bottom-4 -z-10 border border-secondary/70 sm:inset-x-10 sm:top-7 sm:bottom-7" />
 
         <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-8 pt-7 sm:px-14 sm:pt-10">
-          <div className="flex items-center gap-2 text-sm text-primary">
-            <Leaf aria-hidden="true" className="size-4" />
-            <span className="tracking-widest">{t.badge}</span>
-          </div>
+          <div className="flex items-center gap-2 text-sm text-primary"></div>
           <div className="flex items-center gap-1 rounded-full border border-secondary/70 bg-background/85 p-1" aria-label="Select language">
             <Button type="button" variant={language === "en" ? "default" : "ghost"} size="sm" className="h-8 rounded-full px-3" aria-pressed={language === "en"} onClick={() => changeLanguage("en")}>English</Button>
             <Button type="button" variant={language === "kn" ? "default" : "ghost"} size="sm" className="h-8 rounded-full px-3" aria-pressed={language === "kn"} onClick={() => changeLanguage("kn")}>ಕನ್ನಡ</Button>
@@ -292,7 +299,7 @@ function InvitationPage() {
             <p className="mt-2 text-sm text-muted-foreground">{t.guestOfHonour}</p>
             <h1 className="mt-1 font-serif text-4xl leading-[1.1] font-semibold whitespace-pre-line text-primary sm:text-6xl sm:leading-[1.06] md:text-7xl">{t.title}</h1>
             <div className="ceremonial-rule my-6 text-secondary sm:my-7"><span aria-hidden="true" className="text-xl">✦</span></div>
-            <p className="font-serif text-3xl leading-tight text-foreground sm:text-5xl">{t.personName}</p>
+            {/* <p className="font-serif text-3xl leading-tight text-foreground sm:text-5xl">{t.personName}</p> */}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground sm:text-base">
               <span className="inline-flex items-center gap-2"><CalendarPlus aria-hidden="true" className="size-4 text-primary" />{t.date}</span>
               <span className="hidden text-secondary sm:inline" aria-hidden="true">·</span>
@@ -371,16 +378,27 @@ function InvitationContent({
   return (
     <>
       <section id="invitation" className="scroll-mt-12 border-b border-border/60 bg-background px-6 py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="mx-auto mb-7 inline-flex border-y border-secondary/80 px-5 py-3 font-serif text-lg leading-relaxed text-accent sm:text-xl">{t.invitationGrace}</p>
-          <p className="font-serif text-xl leading-relaxed text-foreground sm:text-2xl">{t.couple}</p>
-          <p className="mt-5 text-sm text-accent sm:text-base">{t.invitationHeading}</p>
-          <h2 className="mt-2 font-serif text-3xl leading-tight text-primary sm:text-5xl">{t.invitationEvent}</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{t.invitationMessage}</p>
-          <p className="mx-auto mt-3 max-w-2xl font-serif text-base leading-7 text-accent sm:text-lg">{t.invitationBlessing}</p>
+       <div className="mx-auto max-w-3xl text-center">  
+          <p className="mx-auto inline-block border-y border-secondary/80 px-6 py-3 font-serif text-base leading-relaxed tracking-wide text-accent sm:text-lg">{t.invitationGrace}</p>
+          <p className="mt-10 whitespace-pre-line font-serif text-lg leading-relaxed text-foreground sm:text-xl md:text-2xl">{t.couple}</p>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-accent sm:text-sm">{t.invitationHeading}</p>
+          <h2 className=" font-serif text-3xl font-semibold leading-snug text-primary sm:text-4xl md:text-5xl">{t.invitationEvent}</h2>
+
+          <div className="mx-auto my-9 max-w-xl rounded-2xl border border-secondary/80 bg-secondary/15 px-5 py-8 shadow-sm sm:my-12 sm:px-10 sm:py-10">
+            <p className=" text-[0.65rem] font-medium uppercase tracking-[0.35em] text-accent sm:text-xs">{t.brother}</p>
+            <h2 className="font-serif text-4xl font-bold leading-tight tracking-wide text-primary sm:text-5xl md:text-6xl">{t.personName}</h2>
+            <div className="mx-auto flex items-center justify-center gap-3">
+              <span className="h-px w-10 bg-secondary" />
+              <span className="text-lg text-accent">✦</span>
+              <span className="h-px w-10 bg-secondary" />
+            </div>
+          </div>
+
+          <p className="mx-auto max-w-2xl text-base leading-8 text-muted-foreground sm:text-3xl">{t.invitationMessage}</p>
+          <p className="mx-auto max-w-2xl font-serif text-base leading-8 text-accent sm:text-lg">{t.invitationBlessing}</p>
           <div className="ceremonial-rule mt-7 text-xl text-secondary" aria-hidden="true">✧</div>
-          <p className="mt-5 text-sm text-foreground sm:text-base">{t.invitationDate}</p>
-          <p className="mt-1 text-sm text-muted-foreground sm:text-base">{t.invitationLocation}</p>
+          <p className="mt-5 text-sm text-foreground sm:text-2xl">{t.invitationDate}</p>
+          <p className="mt-1 text-sm text-muted-foreground sm:text-2xl">{t.invitationLocation}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild variant="outline" className="gap-2 rounded-full bg-background/70"><a href={calendarLink} download="s-srinivas-shashtipoorthi.ics"><CalendarPlus aria-hidden="true" className="size-4" />{t.calendar}</a></Button>
             <Button asChild variant="secondary" className="gap-2 rounded-full"><a href={whatsappLink} target="_blank" rel="noreferrer"><Share2 aria-hidden="true" className="size-4" />{t.share}<ExternalLink aria-hidden="true" className="size-3.5" /></a></Button>
@@ -401,7 +419,7 @@ function InvitationContent({
           <div className="ceremonial-rule mt-12 text-secondary">
             <Heart aria-hidden="true" className="size-4" />
           </div>
-
+          
           <h3 className="mt-5 font-serif text-2xl leading-relaxed text-primary sm:text-3xl">
             {t.familyInvitation}
           </h3>
@@ -440,6 +458,7 @@ function InvitationContent({
           {submitted ? (
             <ConfirmationScreen t={t} wasUpdated={wasUpdated} onBack={() => document.getElementById("invitation")?.scrollIntoView({ behavior: "smooth" })} />
           ) : (
+            
             <form className="ceremonial-frame space-y-6 bg-card p-6 sm:p-10" onSubmit={sendRsvp} noValidate aria-describedby={submitError ? "rsvp-submit-error" : undefined}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <FormTextField id="guest-name" label={t.name} name="name" value={values.name} placeholder={t.namePlaceholder} autoComplete="name" required error={errors.name ? getFieldError(errors.name, t) : undefined} onChange={(value) => changeField("name", value)} />
@@ -469,15 +488,36 @@ function InvitationContent({
                 </fieldset>
               )}
 
-              <div>
-                <label className="mb-2 block text-sm font-medium" htmlFor="guest-message">{t.message}</label>
-                <Textarea id="guest-message" name="message" value={values.message} onChange={(event) => changeField("message", event.currentTarget.value)} maxLength={1000} placeholder={t.messagePlaceholder} aria-invalid={Boolean(errors.message)} className="invitation-input min-h-24 resize-y" />
-                {errors.message && <FieldError text={t.required} />}
-              </div>
+                          <div>
+                <label className="mb-2 block text-sm font-medium" htmlFor="guest-message">
+                  {isAttending ? t.message : t.messageNoAttendance}
+                </label>
 
-              {submitError && <p id="rsvp-submit-error" role="alert" className="border-l-2 border-destructive pl-3 text-sm text-destructive">{submitError}</p>}
-              <Button type="submit" disabled={submitting} className="w-full gap-2 rounded-full py-6">
-                {submitting ? <><LoaderCircle aria-hidden="true" className="size-4 animate-spin" />{t.saving}</> : <><Heart aria-hidden="true" className="size-4" />{t.submit}</>}
+                <Textarea
+                  id="guest-message"
+                  name="message"
+                  value={values.message}
+                  onChange={(event) => changeField("message", event.currentTarget.value)}
+                  maxLength={1000}
+                  placeholder={t.messagePlaceholder}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "guest-message-error" : undefined}
+                  className="invitation-input min-h-24 resize-y"
+                />
+
+                {errors.message && (
+                  <FieldError
+                    id="guest-message-error"
+                    text={errors.message === "messageRequired" ? t.messageRequired : t.required}
+                  />
+                )}
+              </div>
+                <Button
+                type="submit"
+                disabled={submitting}
+                className="w-full gap-2 rounded-full py-6"
+              >
+                {submitting ? t.saving : t.submit}
               </Button>
             </form>
           )}
@@ -488,6 +528,7 @@ function InvitationContent({
     </>
   );
 }
+
 
 function ScheduleEntry({ time, meridiem, title }: { time: string; meridiem: string; title: string }) {
   return <article className="flex items-center gap-4 border-y border-border/80 px-1 py-5 sm:gap-6 sm:py-7">
@@ -574,14 +615,14 @@ function getCalendarUrl() {
   event.searchParams.set("action", "TEMPLATE");
   event.searchParams.set("text", eventDetails.title);
   event.searchParams.set("dates", "20270124T090000/20270124T143000");
-  event.searchParams.set("details", "Join us for the Shashthi Purthi Sambhrama of S Srinivas.");
+  event.searchParams.set("details", "Join us for the Shashthi Purthi Samarambha of S Srinivas.");
   event.searchParams.set("location", eventDetails.venue);
   event.searchParams.set("ctz", "Asia/Kolkata");
   const icsContent = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//S Srinivas Shashtipoorthi//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
     "DTSTART;TZID=Asia/Kolkata:20270124T090000", "DTEND;TZID=Asia/Kolkata:20270124T143000",
-    "SUMMARY:Shashthi Purthi Sambhrama — S Srinivas", "LOCATION:Sri Subrahmanya Matha\\, Mallikarjuna Temple Street\\, Near APS College\\, N R Colony\\, Basavanagudi\\, Bangalore 560 004",
-    "DESCRIPTION:Join us for the Shashthi Purthi Sambhrama of S Srinivas.", "END:VEVENT", "END:VCALENDAR",
+    "SUMMARY:Shashthi Purthi Samarambha — S Srinivas", "LOCATION:Sri Subrahmanya Matha\\, Mallikarjuna Temple Street\\, Near APS College\\, N R Colony\\, Basavanagudi\\, Bangalore 560 004",
+    "DESCRIPTION:Join us for the Shashthi Purthi Samarambha of S Srinivas.", "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   const file = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
   if (typeof window === "undefined") return event.href;
